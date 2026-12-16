@@ -1,4 +1,4 @@
-import { helpers, changes } from "./patch.mjs";
+import { helpers, changes } from "./patch.mjs?v=2";
 
 const origin = "https://alfa.aqlapps.com";
 const file = "alpha-C50UU-oN.js";
@@ -26,9 +26,7 @@ function localFacade(map,protect = false) {
 }
 Object.defineProperty(window,"localStorage",{configurable:true,value:localFacade(state,true)});
 Object.defineProperty(window,"sessionStorage",{configurable:true,value:localFacade(new Map())});
-const pt = d=>d.split("-").reverse().join("/");
-document.querySelector("#pilot-dates").textContent = "Abre a aula de "+pt(dates.absence)+" às 10h00. Os avisos de 25 h (Ana) e 24 h (Bruno) já estão preenchidos.";
-document.querySelector("#reset").addEventListener("click",()=>location.reload());
+document.querySelector('#pilot-note')?.remove();
 try {
   const response = await fetch(base,{credentials:"omit",referrerPolicy:"no-referrer"});
   if(!response.ok) throw Error("base");
@@ -46,6 +44,8 @@ try {
   document.head.append(map);
   await import(objectUrl);
 }catch(e){
-  document.querySelector("#pilot-error").textContent=" Não foi possível abrir a demonstração. Atualiza a página e tenta novamente.";
+  const status = document.querySelector("#pilot-error") ?? document.createElement("p");
+  if (!status.isConnected) { status.id="pilot-error"; status.setAttribute("role","status"); document.body.prepend(status); }
+  status.textContent="Não foi possível abrir a demonstração. Atualiza a página e tenta novamente.";
   console.error("pilates-preview", e);
 }
