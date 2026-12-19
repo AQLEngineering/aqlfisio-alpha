@@ -1,1 +1,1 @@
-{"build":17,"version":"0.1.16 Alfa","notes":["Podes sincronizar uma segunda gravação da mesma repetição para ajudar a seguir os braços quando mãos e pés se sobrepõem. As duas gravações ficam no navegador.","A segunda vista experimental não captura os dedos individualmente nem garante apoio da palma no chão."]}
+{"build":18,"version":"0.1.17 Alfa","notes":["Em poses de perfil com apoio claro, tenta pousar o joelho e o pé de trás sem mexer no pé da frente.","Quando o apoio não é claro ou a perna não alcança o chão, mantém o movimento captado."]}

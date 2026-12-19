@@ -30,7 +30,16 @@ export function detectRearInstep(row,heading,aspect=1,confidence=.5,mirror=false
     const vertical=Math.max(0,toe[1]-heel[1]);
     const pitch=clamp(Math.atan2(vertical,forward),Math.PI*.57,Math.PI);
     const quality=Math.min(knee[2],ankle[2],heel[2],toe[2]);
-    result[side]={pitch,weight:smooth(.66,.83,Math.abs(xProjection))*smooth(.50,.8,quality)};
+    const other=ids[side==='L'?'R':'L'];
+    const frontKnee=get(other[1]),frontHeel=get(other[3]),frontToe=get(other[4]);
+    const frontGround=frontHeel&&frontToe?Math.max(frontHeel[1],frontToe[1]):NaN;
+    // The rear knee must be visibly lower than the front knee, with the
+    // rear toe near the standing foot's floor band. Direction alone is not contact.
+    const kneeling=frontKnee&&frontHeel&&frontToe&&[frontKnee,frontHeel,frontToe].every(p=>p[2]>=visible)&&
+      knee[1]-frontKnee[1]>scale*.35&&Math.abs(toe[1]-frontGround)<scale*.31&&
+      Math.abs(toe[1]-knee[1])<scale*.26
+      ?smooth(.35,.65,(knee[1]-frontKnee[1])/scale):0;
+    result[side]={pitch,weight:smooth(.66,.83,Math.abs(xProjection))*smooth(.50,.8,quality),kneeling};
   }
   return result;
 }
@@ -38,13 +47,13 @@ export function detectRearInstep(row,heading,aspect=1,confidence=.5,mirror=false
 export function smoothedRearInstep(series,index){
   const result={};
   for(const side of ['L','R']){
-    let pitch=0,accepted=0,total=0;
+    let pitch=0,accepted=0,total=0,kneeling=0;
     for(let i=Math.max(0,index-2);i<=Math.min(series.length-1,index+2);i++){
       const sample=series[i][side], w=3-Math.abs(i-index);
       total+=w;
-      if(sample){const strength=w*sample.weight;pitch+=sample.pitch*strength;accepted+=strength;}
+      if(sample){const strength=w*sample.weight;pitch+=sample.pitch*strength;accepted+=strength;kneeling+=(sample.kneeling||0)*strength;}
     }
-    if(accepted/total>=.20)result[side]={pitch:pitch/accepted,weight:Math.min(1,accepted/total*1.25)};
+    if(accepted/total>=.20)result[side]={pitch:pitch/accepted,weight:Math.min(1,accepted/total*1.25),kneeling:kneeling/total};
   }
   return result;
 }

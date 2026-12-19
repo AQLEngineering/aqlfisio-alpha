@@ -330,3 +330,4 @@ body[data-gallery-theme=light] #editorView #viewport{background:#dfe7f3}
 .studio-sync-videos label{display:grid;gap:6px;min-width:0}
 .studio-sync-videos video{width:100%;height:min(25dvh,210px);background:#101622;border-radius:10px;object-fit:contain}
 @media(max-width:550px){.studio-sync-videos{grid-template-columns:1fr}.studio-sync-videos video{height:110px}}
+#sourceBody .studio-second-scanning{position:absolute;z-index:2;inset:auto 10px 10px auto;width:clamp(92px,22%,162px);height:auto;max-height:30%;border-radius:8px;box-shadow:0 0 0 1px #91a1bb70;background:#111b2c;pointer-events:none}

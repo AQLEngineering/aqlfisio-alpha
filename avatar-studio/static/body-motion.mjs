@@ -1,4 +1,4 @@
-import * as THREE from './vendor/three/three.module.js';
+import * as THREE from 'three';
 
 // Estimate frontal pelvic obliquity from the hip line, not shoulder-to-hip pitch.
 // Single-camera depth is noisy; limit pelvic roll and leave flexion to the spine.
@@ -57,22 +57,31 @@ export function limitStandingBackLean(v, rest, strength){
 // Ground contacts are baked into the pelvis translation track, not a viewport trick.
 export function createGrounding(pelvis,feet){
   const V=()=>new THREE.Vector3();
-  const base=pelvis.position.clone(),previous=V(),anchors={},contact={},reference={};
+  const base=pelvis.position.clone(),headingOrigin=pelvis.getWorldPosition(V()),previous=V(),anchors={},contact={},reference={};
   for(const s of ['L','R']){
     const b=feet[s],p=b.getWorldPosition(V());
     const heel=new THREE.Vector3(p.x,0,p.z-.055),toe=new THREE.Vector3(p.x,0,p.z+.135);
     reference[s]={q:b.getWorldQuaternion(new THREE.Quaternion()),heel:b.worldToLocal(heel.clone()),toe:b.worldToLocal(toe.clone()),center:heel.clone().lerp(toe,.5)};
   }
-  function apply(weights){
+  function apply(weights,yaw=new THREE.Quaternion(),rearInstep={}){
     // Full-body mode only. A flat supporting foot keeps its original world
     // orientation, while the lifted foot retains its captured orientation.
     for(const s of ['L','R']){
-      const b=feet[s],w=(weights[s]||0)*(weights['flat'+s]||0);
+      const b=feet[s],rear=rearInstep[s],rearWeight=rear?.weight||0;
+      const w=(weights[s]||0)*(weights['flat'+s]||0)*(1-rearWeight);
+      const parent=b.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
       if(w>0){
-        const parent=b.parent.getWorldQuaternion(new THREE.Quaternion());
-        const target=parent.invert().multiply(reference[s].q);
-        b.quaternion.slerp(target,w);b.updateWorldMatrix(true,true);
+        const target=parent.clone().multiply(yaw).multiply(reference[s].q);
+        b.quaternion.slerp(target,w);
       }
+      if(rearWeight>0){
+        // Align the neutral heel-to-toe axis in sagittal pitch, preserving
+        // the facing direction and avoiding free axial roll of the shoe.
+        const tilt=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),rear.pitch);
+        const target=parent.clone().multiply(yaw).multiply(tilt).multiply(reference[s].q);
+        b.quaternion.slerp(target,rearWeight);
+      }
+      if(w>0||rearWeight>0)b.updateWorldMatrix(true,true);
     }
     const contacts={};
     for(const s of ['L','R']){
@@ -82,7 +91,7 @@ export function createGrounding(pelvis,feet){
       if(w>.20&&!contact[s]){
         anchors[s]=center.clone().add(previous);
         // Initial contact is aligned to the original stance.
-        if(!contact.initialised)anchors[s].copy(r.center);
+        if(!contact.initialised)anchors[s].copy(r.center).sub(headingOrigin).applyQuaternion(yaw).add(headingOrigin);
       }else if(w<.08){delete anchors[s];}
       contact[s]=!!anchors[s];
     }
@@ -103,5 +112,5 @@ export function createGrounding(pelvis,feet){
     pelvis.position.copy(parent.worldToLocal(origin.add(previous)));pelvis.updateWorldMatrix(true,true);
     return pelvis.position.clone();
   }
-  return {apply,base};
+  return {apply,base,toeLocal:side=>reference[side]?.toe.clone()};
 }
