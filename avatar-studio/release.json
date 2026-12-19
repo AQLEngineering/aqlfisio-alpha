@@ -1,9 +1,8 @@
 {
-  "build": 12,
-  "version": "0.1.11 Alfa",
+  "build": 13,
+  "version": "0.1.12 Alfa",
   "notes": [
-    "Podes importar vídeos com mais de um minuto e recortar no próprio editor.",
-    "A visão computacional só corre quando pedes para analisar o excerto selecionado, com até 60 segundos.",
-    "A pré-visualização e os ajustes do avatar aparecem depois da análise."
+    "A orientação do tronco e da bacia acompanha melhor os exercícios filmados de perfil.",
+    "O apoio dos pés acompanha a orientação do corpo, sem os puxar para a posição de frente."
   ]
 }
