@@ -382,3 +382,6 @@ body[data-gallery-theme=light] #editorView #viewport{background:#dfe7f3}
 #studioEditSceneStatus{min-height:19px;margin:9px 0;font-size:13px}
 .studio-edit-scene .editor-save-actions button{margin-top:0}
 @media(max-width:640px){.studio-edit-scene-grid{grid-template-columns:1fr}.studio-edit-scene{padding:16px}.studio-gallery-grid .studio-add-card,.studio-gallery-grid .exercise-card{min-height:146px}}
+.studio-version-card-title{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;min-width:0}
+.studio-exercise-version{flex:none;color:var(--shell-icon);background:var(--shell-hover);border:1px solid var(--shell-border);border-radius:8px;padding:2px 7px;font-size:12px;line-height:1.55;font-weight:650;font-variant-numeric:tabular-nums}
+.studio-edit-scene .editor-save-actions{flex-wrap:wrap}
