@@ -1,8 +1,9 @@
 {
-  "build": 13,
-  "version": "0.1.12 Alfa",
+  "build": 14,
+  "version": "0.1.13 Alfa",
   "notes": [
-    "A orientação do tronco e da bacia acompanha melhor os exercícios filmados de perfil.",
-    "O apoio dos pés acompanha a orientação do corpo, sem os puxar para a posição de frente."
+    "O editor ajusta-se à altura do ecrã no computador, sem scroll da página nos ecrãs de teste.",
+    "Em movimentos de perfil com o joelho de trás em baixo, o pé do avatar segue melhor a direção do calcanhar e dos dedos visíveis no vídeo.",
+    "O apoio do pé da frente e a orientação do tronco mantêm-se."
   ]
 }

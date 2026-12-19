@@ -21,7 +21,7 @@
     uploadStage.hidden=stage!==0;
     keep.hidden=reached===0;
     keep.disabled=upload.disabled;
-    statusPanel.hidden=status.textContent==='Captura concluída';
+    statusPanel.hidden=['Captura concluída','Movimento aplicado'].includes(status.textContent);
     drop.disabled=upload.disabled;
     drop.setAttribute('aria-busy',String(upload.disabled));
     steps.forEach((el,i)=>{

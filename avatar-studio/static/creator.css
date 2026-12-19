@@ -108,7 +108,7 @@ body[data-mode=creator] #editorView{--edit-surface:#141e30;--edit-raised:#18243a
 #editorView .creator-form #sv,#editorView #saveMessage{color:var(--edit-accent)}
 #editorView #empty svg{color:#8199c1}
 #editorView .status #badge{background:#233659;color:#bfd0ff}
-.editor-review:has(#report:empty):has(#studioOpenSave[hidden]){display:none}
+.editor-review:has(#studioOpenSave[hidden]){display:none}
 .editor-review{margin-top:12px}
 .editor-review #report:empty,.editor-review #diagnostic:disabled{display:none}
 .editor-review #report{color:var(--edit-muted);white-space:pre-line}
@@ -277,3 +277,50 @@ body[data-gallery-theme=light] #editorView #viewport{background:#dfe7f3}
 .studio-analysis-actions p[data-limit=exceeded]{color:var(--edit-accent);font-weight:620}
 #analyzeClip{width:auto;min-height:36px;font-size:13px}
 @media(max-width:550px){.studio-analysis-actions{align-items:flex-start;flex-direction:column;gap:6px}#analyzeClip{align-self:flex-end}}
+
+.studio-detail-report:has(#report:empty){display:none}
+.studio-detail-report summary{cursor:pointer;color:var(--edit-muted);font-size:12px;padding:4px 2px}
+.studio-detail-report #report{white-space:pre-line;font-size:12px;line-height:1.55;margin:5px 0 0;color:var(--edit-muted)}
+/* Fit the desktop workspace to the viewport, not a fixed canvas height. */
+@media(min-width:1000px) and (min-height:620px){
+ body[data-mode=creator][data-studio-view=editor]:has(#studioWorkspace:not([hidden])) .creator-main{
+  height:calc(100dvh - 74px);display:flex;flex-direction:column;min-height:0;padding-bottom:12px
+ }
+ #studioWorkspace:has(#editorView:not([hidden])),#editorView{display:flex;flex:1;flex-direction:column;min-height:0}
+ #editorView .editor-intro{flex:none;padding-bottom:12px}
+ #editorView .editor-intro p{margin-top:5px}
+ #editorView .studio-wizard{display:flex;flex:1;flex-direction:column;min-height:0;width:100%}
+ #editorView:not(:has(#studioCreatorWorkflow:not([hidden]):not(.is-reading-video))) .studio-wizard{flex:0 1 auto}
+ #editorView #studioWizardProgress{flex:none;padding:6px 15px}
+ #editorView #studioWizardProgress li{padding:3px 0}
+ #editorView #studioCreatorWorkflow:not(.is-reading-video){flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+ #editorView .maincol{display:flex;flex-direction:column;min-height:0;padding:11px 12px;gap:7px}
+ #editorView .capturebar{flex:none;margin:0;flex-direction:row;align-items:center}
+ #editorView .capturebar h2{font-size:16px}
+ #editorView .capturebar p{margin:2px 0 0;font-size:12px}
+ #editorView .viewers{flex:1;min-height:0;gap:8px}
+ #editorView .viewers article{display:flex;flex-direction:column;min-height:0}
+ #editorView .panel-top{flex:none;min-height:32px;padding:4px 8px}
+ #editorView .panel-top button{padding:4px 7px;font-size:12px}
+ #editorView .studio-wizard .video-body,#editorView .studio-wizard #viewport{height:auto;min-height:0;flex:1}
+ #editorView .timeline{flex:none;margin:0;padding:7px 10px}
+ #editorView .studio-analysis-actions{margin-top:5px;padding-top:5px}
+ #editorView .studio-analysis-actions button{min-height:30px;padding:5px 9px}
+ #editorView .compact-editor-status{flex:none;margin:0;padding:0}
+ #editorView .editor-review{flex:none;margin:0}
+ #editorView .editor-review-actions button{padding:7px 10px}
+ #editorView .creator-form{
+  margin:11px 12px 0 0;max-height:calc(100% - 22px);overflow-y:auto;overscroll-behavior:contain;
+  padding:12px;scrollbar-width:thin
+ }
+ #editorView .creator-form .helper{margin:4px 0 8px}
+ #editorView .creator-form .field{margin-bottom:8px}
+ #editorView .creator-form .form-section h2{margin-bottom:9px}
+ #editorView .studio-advanced{margin:8px 0 6px}
+ #editorView .studio-upload-stage{padding:clamp(12px,2.4vh,24px)}
+ #editorView .studio-drop-video{min-height:clamp(205px,31vh,300px)}
+}
+
+.studio-trim-actions{display:flex;justify-content:flex-end;align-items:center;gap:7px;flex-wrap:wrap}
+#editorView .studio-trim-actions:has(#studioOpenSave:not([hidden])) #analyzeClip{background:var(--edit-raised);color:var(--edit-accent);border:1px solid var(--edit-line)}
+@media(max-width:550px){.studio-trim-actions{width:100%}}
