@@ -1,9 +1,8 @@
 {
-  "build": 9,
-  "version": "0.1.8 Alfa",
+  "build": 10,
+  "version": "0.1.9 Alfa",
   "notes": [
-    "É possível voltar aos passos anteriores sem perder o vídeo, o corte ou os ajustes.",
-    "O diagnóstico passou para baixo de Criar animação.",
-    "A mensagem de captura concluída deixou de ocupar espaço no editor."
+    "A seleção e o arrastar de ficheiros usam o mesmo processo de importação.",
+    "A importação mostra imediatamente que está a abrir o vídeo e explica quando o navegador não consegue ler o formato."
   ]
 }

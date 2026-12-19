@@ -235,3 +235,7 @@ body[data-gallery-theme=light] #editorView #viewport{background:#dfe7f3}
 #studioKeepVideo{display:block;margin:10px auto 0}
 #editorView .creator-form #diagnostic{display:block;width:100%;margin-top:5px;text-align:center;white-space:normal;font-size:12px}
 #editorView .creator-form #diagnostic:disabled{display:none}
+
+/* Keep the media element renderable while its frames are being decoded. */
+#editorView .studio-wizard{position:relative}
+#editorView .workflow.is-reading-video{position:absolute;inset:0 auto auto 0;width:100%;height:1px;overflow:hidden;opacity:.001;pointer-events:none}

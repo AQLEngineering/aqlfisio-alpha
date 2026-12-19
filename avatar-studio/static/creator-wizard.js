@@ -14,7 +14,10 @@
     reached=engineStep<=0?0:engineStep>=3&&get('report').textContent?2:1;
     if(reached!==previous){chosen=null;previous=reached;}
     const stage=chosen??reached;
-    workflow.hidden=stage===0;
+    const isReading=stage===0&&upload.disabled;
+    workflow.hidden=stage===0&&!isReading;
+    workflow.classList.toggle('is-reading-video',isReading);
+    workflow.inert=isReading;
     uploadStage.hidden=stage!==0;
     keep.hidden=reached===0;
     keep.disabled=upload.disabled;
@@ -29,7 +32,7 @@
       if(i===stage)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
     });
     if(stage===0){
-      const summary=upload.disabled?[status.textContent,detail.textContent].filter(Boolean).join(' · ')
+      const summary=upload.disabled?[status.textContent||'A abrir o vídeo…',detail.textContent].filter(Boolean).join(' · ')
         :status.textContent==='Não concluído'?detail.textContent:'';
       const textValue=fileMessage||summary;
       if(message.textContent!==textValue)message.textContent=textValue;
@@ -61,19 +64,26 @@
       file.value='';e.stopImmediatePropagation();sync();
     }
   },{capture:true});
+  function droppedFile(data){
+    const files=Array.from(data?.files||[]);
+    if(files.length)return files.length===1?files[0]:null;
+    const items=Array.from(data?.items||[]).filter(item=>item.kind==='file');
+    return items.length===1?items[0].getAsFile():null;
+  }
   for(const name of ['dragenter','dragover','dragleave','drop']){
     uploadStage.addEventListener(name,e=>{
       e.preventDefault();
       drop.classList.toggle('is-dragging',(name==='dragenter'||name==='dragover')&&!drop.disabled);
+      if((name==='dragenter'||name==='dragover')&&e.dataTransfer)e.dataTransfer.dropEffect=drop.disabled?'none':'copy';
       if(name!=='drop'||drop.disabled)return;
-      const item=e.dataTransfer?.files?.[0];
+      const item=droppedFile(e.dataTransfer);
       if(!selectedFile(item)){
-        fileMessage='Escolhe um ficheiro de vídeo, por exemplo MP4 ou MOV.';sync();return;
+        fileMessage='Arrasta um ficheiro de vídeo do computador, não um link. Serve um MP4 ou MOV.';sync();return;
       }
-      try{
-        const transfer=new DataTransfer();transfer.items.add(item);file.files=transfer.files;
-        file.dispatchEvent(new Event('change',{bubbles:true}));
-      }catch{fileMessage='Usa Selecionar ficheiro para importar este vídeo.';sync();}
+      fileMessage='';
+      const detail={file:item,handled:false};
+      file.dispatchEvent(new CustomEvent('aql:creator-open-video',{detail}));
+      if(!detail.handled){fileMessage='Não foi possível abrir o ficheiro arrastado. Usa Selecionar ficheiro para tentar novamente.';sync();}
     });
   }
   const stamp=t=>Number(t).toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})+' s';
