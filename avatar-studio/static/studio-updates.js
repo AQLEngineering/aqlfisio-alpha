@@ -6,16 +6,14 @@
   const checkButton=get('studioCheckUpdate'), notesButton=get('studioShowNews');
   const refresh=get('studioRefreshVersion'), notes=get('studioReleaseNotes');
   const profile=get('studioProfileToggle'), menu=get('studioSettingsOpen');
-  const seenKey='aql-avatar-studio-seen-release';
-  let release=null, inflight=null, lastCheck=0, seen=0;
-  try { seen=Number(localStorage.getItem(seenKey))||0; } catch {}
+  let release=null, inflight=null, lastCheck=0;
   get('studioCurrentVersion').textContent=localVersion;
   function paint(){
-    const unread=Boolean(release&&release.build>seen);
-    for(const dot of document.querySelectorAll('[data-update-dot]'))dot.hidden=!unread;
-    profile.setAttribute('aria-label',unread?'Menu de perfil, há novidades':'Menu de perfil');
-    menu.setAttribute('aria-label',unread?'Definições, há novidades':'Definições');
-    refresh.hidden=!(release&&release.build>localBuild);
+    const pending=Boolean(release&&release.build>localBuild);
+    for(const dot of document.querySelectorAll('[data-update-dot]'))dot.hidden=!pending;
+    profile.setAttribute('aria-label',pending?'Menu de perfil, atualização disponível':'Menu de perfil');
+    menu.setAttribute('aria-label',pending?'Definições, atualização disponível':'Definições');
+    refresh.hidden=!pending;
   }
   async function check(){
     if(inflight)return inflight;
@@ -27,11 +25,15 @@
         const res=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(6000)});
         if(!res.ok)throw Error('release unavailable');
         const result=await res.json();
-        if(!Number.isSafeInteger(result.build)||result.build<localBuild||
+        if(!Number.isSafeInteger(result.build)||result.build<1||
            typeof result.version!=='string'||result.version.length>48||
            !Array.isArray(result.notes)||result.notes.length<1||result.notes.length>12||
            !result.notes.every(n=>typeof n==='string'&&n.length>0&&n.length<400))throw Error('invalid release');
-        if(!release||result.build>=release.build){release=result;paint();}
+        if(release?.build!==result.build&&!notes.hidden){
+          notes.hidden=true;notesButton.setAttribute('aria-expanded','false');
+        }
+        release=result.build>=localBuild?result:null;
+        paint();
         return true;
       }catch{return false;}
     })();
@@ -41,13 +43,14 @@
     checkButton.disabled=true;state.textContent='A procurar atualizações…';
     const ok=await check();
     state.textContent=!ok?'Não foi possível verificar agora. Tenta novamente.'
-      :release.build>localBuild?'Nova versão disponível: '+release.version+'.':'Já tens a versão mais recente.';
+      :release&&release.build>localBuild?'Nova versão disponível: '+release.version+'.':'Já tens a versão mais recente.';
     checkButton.disabled=false;
   });
   notesButton.addEventListener('click',async()=>{
     if(!notes.hidden){notes.hidden=true;notesButton.setAttribute('aria-expanded','false');return;}
     notesButton.disabled=true;
-    if(!release&&!await check()){
+    if(!release)await check();
+    if(!release){
       state.textContent='Não foi possível carregar as novidades. Tenta novamente.';
       notesButton.disabled=false;return;
     }
@@ -56,9 +59,7 @@
       const li=document.createElement('li');li.textContent=line;return li;
     }));
     notes.hidden=false;notesButton.setAttribute('aria-expanded','true');
-    seen=Math.max(seen,release.build);
-    try{localStorage.setItem(seenKey,String(seen));}catch{}
-    paint();notesButton.disabled=false;
+    notesButton.disabled=false;
   });
   refresh.addEventListener('click',()=>{
     if(!release||release.build<=localBuild)return;
@@ -68,7 +69,6 @@
     location.assign(url);
   });
   settings.addEventListener('close',()=>{state.textContent='';});
-  addEventListener('storage',e=>{if(e.key===seenKey){seen=Math.max(seen,Number(e.newValue)||0);paint();}});
   const refreshOnReturn=()=>{if(!document.hidden&&Date.now()-lastCheck>=300000)void check();};
   document.addEventListener('visibilitychange',refreshOnReturn);
   setInterval(refreshOnReturn,300000);
