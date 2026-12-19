@@ -29,6 +29,19 @@ export async function loadLocalVideo(video,url){
   video.src=url;
   video.load();
   await waitUntilReady(video,1,16000);
+  if(video.duration===Infinity){
+    // MediaRecorder WebM may omit duration; seek to the end to discover it.
+    await new Promise(resolve=>{
+      const events=['durationchange','seeked','timeupdate','error'];
+      const done=()=>{clearTimeout(timer);for(const type of events)video.removeEventListener(type,check);resolve();};
+      const check=()=>{if(Number.isFinite(video.duration)||video.error)done();};
+      const timer=setTimeout(done,5000);
+      for(const type of events)video.addEventListener(type,check);
+      try{video.currentTime=1e8;}catch{done();}
+      check();
+    });
+    if(Number.isFinite(video.duration))video.currentTime=0;
+  }
   if(!Number.isFinite(video.duration)||video.duration<.15)
     throw Error('Seleciona um vídeo com pelo menos 0,15 segundos.');
   if(video.readyState<2&&video.seekable.length){
