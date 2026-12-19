@@ -347,3 +347,17 @@ body[data-gallery-theme=light] #editorView #viewport{background:#dfe7f3}
 #studioCameraQuality{font-size:13px;font-weight:600;margin:10px 0 0;color:var(--shell-fg)}
 #studioCameraQuality:empty{display:none}
 .studio-record-preview video{position:absolute;inset:0}
+
+#editorView .studio-scene-options{margin:8px 0;padding:7px 9px;border:1px solid var(--edit-line);border-radius:8px}
+#editorView .studio-scene-options summary{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;cursor:pointer}
+#editorView .studio-scene-options summary::before{content:'›';font-size:18px;line-height:1;color:var(--edit-accent)}
+#editorView .studio-scene-options[open] summary::before{transform:rotate(90deg)}
+#studioSceneSummary{margin-left:auto;color:var(--edit-muted);font-size:11px;font-weight:450}
+#editorView .studio-prop-choice{display:block;font-size:12px;margin:9px 0 0}
+#editorView #studioSceneProp{width:100%;margin:4px 0 0;padding:6px;border:1px solid var(--edit-line);border-radius:7px;font-size:13px}
+#studioPropAdjustments{margin-top:7px}
+#editorView #studioPropAdjustments label{display:flex;justify-content:space-between;font-size:12px;gap:4px}
+#studioPropAdjustments output{color:var(--edit-accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+#editorView #studioPropAdjustments input[type=range]{display:block;width:100%;height:20px;margin:0 0 2px;accent-color:var(--edit-accent)}
+#editorView #studioPropReset{font-size:12px;padding:4px 0}
+#editorView #studioPropAdjustments .helper{font-size:11px;margin:2px 0 0}
