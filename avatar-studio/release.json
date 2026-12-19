@@ -1,9 +1,9 @@
 {
-  "build": 6,
-  "version": "0.1.5 Alfa",
+  "build": 7,
+  "version": "0.1.6 Alfa",
   "notes": [
-    "A seleção do intervalo ocupa menos espaço, com ações de início e fim ligadas à posição atual do vídeo.",
-    "O botão de voltar é circular.",
-    "O tema claro ou escuro aplica-se também ao editor. A camisola da Inês ficou azul-lavanda."
+    "O editor começa com uma única área para arrastar ou selecionar um vídeo.",
+    "Preparar e Guardar aparecem no momento certo; os ajustes técnicos ficam em Definições avançadas.",
+    "O intervalo é selecionado numa só barra com duas pegas arrastáveis e acessíveis por teclado."
   ]
 }

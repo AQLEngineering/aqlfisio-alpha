@@ -3,7 +3,6 @@
   const profile=get('studioProfile');
   const toggle=get('studioProfileToggle');
   const theme=get('studioGalleryTheme');
-  const editorFooter=get('studioEditorFooter');
   const launch=(button,dialog)=>{
     get(button).addEventListener('click',()=>{
       profile.open=false;
@@ -25,8 +24,7 @@
     try { localStorage.setItem('aql-avatar-gallery-theme',theme.value); } catch {}
   });
   const switchView=()=>{
-    editorFooter.hidden=location.hash!=='#new';
-    document.body.dataset.studioView=editorFooter.hidden?'gallery':'editor';
+    document.body.dataset.studioView=location.hash==='#new'?'editor':'gallery';
   };
   switchView();
   addEventListener('hashchange',switchView);
