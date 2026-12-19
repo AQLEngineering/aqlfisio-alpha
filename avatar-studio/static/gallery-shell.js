@@ -27,7 +27,12 @@
     document.body.dataset.studioView=location.hash==='#new'?'editor':'gallery';
   };
   switchView();
-  addEventListener('hashchange',switchView);
+  addEventListener('hashchange',()=>{
+    switchView();
+    if(location.hash==='#new'||location.hash==='#library'){
+      requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'instant'}));
+    }
+  });
   document.addEventListener('pointerdown',e=>{if(profile.open&&!profile.contains(e.target))profile.open=false;});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&profile.open){profile.open=false;toggle.focus();}});
 })();

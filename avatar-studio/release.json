@@ -1,9 +1,7 @@
 {
-  "build": 7,
-  "version": "0.1.6 Alfa",
+  "build": 8,
+  "version": "0.1.7 Alfa",
   "notes": [
-    "O editor começa com uma única área para arrastar ou selecionar um vídeo.",
-    "Preparar e Guardar aparecem no momento certo; os ajustes técnicos ficam em Definições avançadas.",
-    "O intervalo é selecionado numa só barra com duas pegas arrastáveis e acessíveis por teclado."
+    "A seta de voltar e o cabeçalho do editor ficam alinhados com o início da Galeria."
   ]
 }

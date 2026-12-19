@@ -173,7 +173,6 @@ body[data-gallery-theme=light] #editorView .video-body{background:#e6edf9}
 body[data-gallery-theme=light] #editorView #viewport{background:#dfe7f3}
 
 /* Import first; the editor only opens after the video is ready. */
-#editorView:has(#studioCreatorWorkflow[hidden]) .editor-intro,
 #editorView:has(#studioCreatorWorkflow[hidden]) .studio-wizard{max-width:920px;margin-inline:auto}
 #editorView #studioWizardProgress{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 #studioWizardProgress .done{color:var(--edit-fg)}
@@ -221,3 +220,10 @@ body[data-gallery-theme=light] #editorView #viewport{background:#dfe7f3}
  #editorView .studio-trim-line button:not(.studio-trim-handle){padding-inline:4px;font-size:11px}
  .studio-trim-track{margin-inline:9px}
 }
+
+/* One content origin for the gallery and the editor header. */
+.creator-main{--studio-title-top:clamp(10px,2vw,24px);--studio-title-size:clamp(26px,4vw,34px)}
+.studio-gallery,.intro.editor-intro{padding-top:var(--studio-title-top)}
+.intro.editor-intro{margin:0;max-width:none}
+.studio-gallery h1,.intro.editor-intro h1{font-size:var(--studio-title-size);line-height:1.15;font-weight:620;letter-spacing:-.8px}
+.intro.editor-intro .editor-back{margin-top:0}
