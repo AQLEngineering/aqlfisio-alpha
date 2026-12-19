@@ -1,9 +1,1 @@
-{
-  "build": 14,
-  "version": "0.1.13 Alfa",
-  "notes": [
-    "O editor ajusta-se à altura do ecrã no computador, sem scroll da página nos ecrãs de teste.",
-    "Em movimentos de perfil com o joelho de trás em baixo, o pé do avatar segue melhor a direção do calcanhar e dos dedos visíveis no vídeo.",
-    "O apoio do pé da frente e a orientação do tronco mantêm-se."
-  ]
-}
+{"build":15,"version":"0.1.14 Alfa","notes":["Reduz saltos breves nos pontos do calcanhar e dos dedos quando a perna de trás está apoiada e imóvel.","O pé da frente e as mudanças de posição sustentadas continuam a seguir o vídeo."]}
