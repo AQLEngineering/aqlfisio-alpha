@@ -108,7 +108,7 @@ body[data-mode=creator] #editorView{--edit-surface:#141e30;--edit-raised:#18243a
 #editorView .creator-form #sv,#editorView #saveMessage{color:var(--edit-accent)}
 #editorView #empty svg{color:#8199c1}
 #editorView .status #badge{background:#233659;color:#bfd0ff}
-.editor-review:has(#report:empty):has(#diagnostic:disabled):has(#studioOpenSave[hidden]){display:none}
+.editor-review:has(#report:empty):has(#studioOpenSave[hidden]){display:none}
 .editor-review{margin-top:12px}
 .editor-review #report:empty,.editor-review #diagnostic:disabled{display:none}
 .editor-review #report{color:var(--edit-muted);white-space:pre-line}
@@ -227,3 +227,11 @@ body[data-gallery-theme=light] #editorView #viewport{background:#dfe7f3}
 .intro.editor-intro{margin:0;max-width:none}
 .studio-gallery h1,.intro.editor-intro h1{font-size:var(--studio-title-size);line-height:1.15;font-weight:620;letter-spacing:-.8px}
 .intro.editor-intro .editor-back{margin-top:0}
+
+/* Revisit any available step without discarding the imported clip. */
+#studioWizardProgress li button{border:0;background:transparent;color:inherit;padding:5px 3px;text-align:left;white-space:normal;font:inherit;border-radius:6px}
+#studioWizardProgress li button:not(:disabled):hover{background:var(--edit-raised);color:var(--edit-accent)}
+#studioWizardProgress li button:disabled{opacity:.63}
+#studioKeepVideo{display:block;margin:10px auto 0}
+#editorView .creator-form #diagnostic{display:block;width:100%;margin-top:5px;text-align:center;white-space:normal;font-size:12px}
+#editorView .creator-form #diagnostic:disabled{display:none}

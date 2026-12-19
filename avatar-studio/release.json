@@ -1,7 +1,9 @@
 {
-  "build": 8,
-  "version": "0.1.7 Alfa",
+  "build": 9,
+  "version": "0.1.8 Alfa",
   "notes": [
-    "A seta de voltar e o cabeçalho do editor ficam alinhados com o início da Galeria."
+    "É possível voltar aos passos anteriores sem perder o vídeo, o corte ou os ajustes.",
+    "O diagnóstico passou para baixo de Criar animação.",
+    "A mensagem de captura concluída deixou de ocupar espaço no editor."
   ]
 }

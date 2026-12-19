@@ -6,15 +6,24 @@
   const workflow=get('studioCreatorWorkflow');
   const video=get('source'), track=get('studioTrimTrack'), seek=get('seek');
   const start=get('start'), end=get('end'), handles=[get('studioTrimStart'),get('studioTrimEnd')];
-  let fileMessage='',drag=null;
+  const keep=get('studioKeepVideo'), statusPanel=status.closest('.compact-editor-status');
+  const steps=[...progress.children];
+  let fileMessage='',drag=null,chosen=null,previous=-1,reached=0;
   function sync(){
     const engineStep=[...hiddenSteps.children].findIndex(x=>x.classList.contains('active'));
-    const stage=engineStep<=0?0:engineStep>=3&&get('report').textContent?2:1;
+    reached=engineStep<=0?0:engineStep>=3&&get('report').textContent?2:1;
+    if(reached!==previous){chosen=null;previous=reached;}
+    const stage=chosen??reached;
     workflow.hidden=stage===0;
     uploadStage.hidden=stage!==0;
+    keep.hidden=reached===0;
+    keep.disabled=upload.disabled;
+    statusPanel.hidden=status.textContent==='Captura concluída';
     drop.disabled=upload.disabled;
     drop.setAttribute('aria-busy',String(upload.disabled));
-    [...progress.children].forEach((el,i)=>{
+    steps.forEach((el,i)=>{
+      const button=el.querySelector('button');
+      button.disabled=i>reached||upload.disabled;
       el.classList.toggle('active',i===stage);
       el.classList.toggle('done',i<stage);
       if(i===stage)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
@@ -27,6 +36,18 @@
     }
     paint();
   }
+  function go(stage){
+    if(stage>reached||upload.disabled)return;
+    chosen=stage;
+    video.pause();
+    sync();
+    if(stage===2&&!get('studioOpenSave').disabled)get('studioOpenSave').click();
+  }
+  steps.forEach((el,i)=>el.querySelector('button').addEventListener('click',()=>go(i)));
+  keep.addEventListener('click',()=>{
+    go(1);
+    steps[1].querySelector('button').focus();
+  });
   function selectedFile(value){
     const type=value?.type||'', name=value?.name||'';
     return /^video\//i.test(type)||/\.(?:mp4|mov|webm|m4v|ogv)$/i.test(name);
