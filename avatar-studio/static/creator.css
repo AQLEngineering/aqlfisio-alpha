@@ -239,3 +239,29 @@ body[data-gallery-theme=light] #editorView #viewport{background:#dfe7f3}
 /* Keep the media element renderable while its frames are being decoded. */
 #editorView .studio-wizard{position:relative}
 #editorView .workflow.is-reading-video{position:absolute;inset:0 auto auto 0;width:100%;height:1px;overflow:hidden;opacity:.001;pointer-events:none}
+
+/* Settings: compact preference row, then a clearly scoped update panel. */
+#studioSettings.studio-settings{width:min(510px,calc(100vw - 32px));padding:0;box-shadow:0 20px 70px #03081652}
+.studio-settings-header{padding:22px 24px 17px;border-bottom:1px solid var(--shell-border)}
+.studio-settings-header h2{margin:0 0 5px;font-size:23px;letter-spacing:-.4px;line-height:1.2}
+.studio-settings-header h2:focus{outline:none}
+.studio-settings-header p{margin:0;font-size:13px;line-height:1.45;color:var(--shell-sub)}
+.studio-settings-preference{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,34%);gap:10px;align-items:center;margin:15px 24px;padding-bottom:15px;border-bottom:1px solid var(--shell-border)}
+.studio-settings-preference label strong{font-size:14px;display:block}
+.studio-settings-preference label small{margin-top:3px;color:var(--shell-sub);font-size:12px}
+.studio-settings-preference select{margin:0;padding:8px 10px;min-height:38px;font-size:13px}
+.studio-settings .studio-release{border:0;margin:0;padding:0 24px 17px}
+.studio-release-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.studio-release-heading h3{margin:0;font-size:16px}
+.studio-version-pill{padding:4px 8px;border:1px solid var(--shell-border);border-radius:8px;color:var(--shell-sub);font-size:11px;white-space:nowrap}
+.studio-version-pill strong{color:var(--shell-fg);margin-left:4px;font-weight:600}
+.studio-settings #studioUpdateState:not(:empty){margin:0 0 10px;font-size:12px;color:var(--shell-sub)}
+.studio-settings .studio-release-notes{margin:0 0 12px;padding:12px;background:var(--shell-card)}
+.studio-settings.has-pending-update .studio-release-notes{border-color:var(--shell-icon);background:var(--shell-hover)}
+.studio-settings .studio-release-actions{gap:7px}
+.studio-settings .secondary{background:var(--shell-card);border:1px solid var(--shell-border);color:var(--shell-fg)}
+.studio-settings .secondary:hover{background:var(--shell-hover)}
+.studio-settings button{padding:8px 12px;font-size:12px}
+.studio-settings-footer{display:flex;gap:8px;justify-content:flex-end;align-items:center;padding:12px 24px;border-top:1px solid var(--shell-border)}
+.studio-settings-footer .primary{margin:0}
+@media(max-width:420px){.studio-settings-header,.studio-settings-footer{padding-inline:16px}.studio-settings-preference{margin-inline:16px}.studio-settings .studio-release{padding-inline:16px}}

@@ -2,9 +2,9 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<meta name="avatar-studio-release" content="10"><meta name="avatar-studio-version" content="0.1.9 Alfa">
+<meta name="avatar-studio-release" content="11"><meta name="avatar-studio-version" content="0.1.10 Alfa">
 <title>AQL Avatar Studio — Creator</title>
-<link rel="stylesheet" href="../static/style.css"><link rel="stylesheet" href="../static/creator.css?v=studio-import1">
+<link rel="stylesheet" href="../static/style.css"><link rel="stylesheet" href="../static/creator.css?v=studio-settings1">
 </head>
 <body data-mode="creator">
 <header class="creator-header">
@@ -14,13 +14,22 @@
 <div class="studio-profile-panel"><p id="studioProfileEmail" class="studio-profile-email"></p><button id="studioSettingsOpen" type="button">Definições<span class="studio-update-dot" data-update-dot aria-hidden="true" hidden></span></button><button id="studioAccountOpen" type="button">Conta</button><button id="studioSignOut" type="button" class="studio-sign-out" hidden>Sair</button></div>
 </details>
 </header>
-<dialog id="studioSettings" class="studio-dialog"><form method="dialog"><h2>Definições</h2><label for="studioGalleryTheme">Tema da aplicação</label><select id="studioGalleryTheme"><option value="dark">Escuro</option><option value="light">Claro</option></select><section class="studio-release" aria-labelledby="studioReleaseTitle">
-<h3 id="studioReleaseTitle">Atualizações</h3>
-<p>Versão atual: <strong id="studioCurrentVersion">0.1.9 Alfa</strong></p>
-<div class="studio-release-actions"><button class="secondary" id="studioCheckUpdate" type="button">Procurar atualizações</button><button class="bare" id="studioShowNews" type="button" aria-expanded="false" aria-controls="studioReleaseNotes">Ver novidades</button></div>
-<p id="studioUpdateState" role="status"></p><button class="primary" id="studioRefreshVersion" type="button" hidden>Atualizar agora</button>
-<section id="studioReleaseNotes" class="studio-release-notes" aria-label="Notas da versão" hidden><h4 id="studioReleaseHeading"></h4><ul id="studioReleaseItems"></ul></section>
-</section><button class="primary" type="submit" value="close">Fechar</button></form></dialog>
+<dialog id="studioSettings" class="studio-dialog studio-settings" aria-labelledby="studioSettingsTitle">
+<form method="dialog">
+<div class="studio-settings-header"><h2 id="studioSettingsTitle" tabindex="-1" autofocus>Definições</h2><p>Personaliza o Avatar Studio e mantém a aplicação atualizada.</p></div>
+<div class="studio-settings-preference">
+<label for="studioGalleryTheme"><strong>Tema da aplicação</strong><small>Aplica-se à galeria e ao editor.</small></label>
+<select id="studioGalleryTheme"><option value="dark">Escuro</option><option value="light">Claro</option></select>
+</div>
+<section class="studio-release" aria-labelledby="studioReleaseTitle">
+<div class="studio-release-heading"><h3 id="studioReleaseTitle">Atualizações</h3><span class="studio-version-pill">Instalada <strong id="studioCurrentVersion">0.1.10 Alfa</strong></span></div>
+<p id="studioUpdateState" role="status"></p>
+<section id="studioReleaseNotes" class="studio-release-notes" aria-labelledby="studioReleaseHeading" hidden><h4 id="studioReleaseHeading"></h4><ul id="studioReleaseItems"></ul></section>
+<div class="studio-release-actions"><button class="secondary" id="studioCheckUpdate" type="button">Procurar atualizações</button><button class="bare" id="studioShowNews" type="button" aria-expanded="false" aria-controls="studioReleaseNotes">Notas desta versão</button></div>
+</section>
+<div class="studio-settings-footer"><button class="secondary" type="submit" value="close">Fechar</button><button class="primary" id="studioRefreshVersion" type="button" hidden>Atualizar agora</button></div>
+</form>
+</dialog>
 <dialog id="studioAccount" class="studio-dialog"><form method="dialog"><h2>Conta</h2><p>E-mail de acesso</p><p id="studioAccountEmail"></p><button class="primary" type="submit" value="close">Fechar</button></form></dialog>
 <main class="creator-main"><section class="studio-access" aria-label="Conta AQL"><form id="studioLogin"><label>E-mail <input type="email" name="email" autocomplete="username" required></label><label>Palavra-passe <input type="password" name="password" autocomplete="current-password" required></label><button class="primary" type="submit">Entrar na Alfa</button></form><p id="studioSessionStatus" role="status" aria-live="polite"></p></section>
 <div id="studioWorkspace" data-cloud-studio="true" hidden>
@@ -79,7 +88,7 @@
 </div>
 
 </div></main><script src="../static/gallery-shell.js?v=studio-align1" defer></script><script type="module" src="../static/studio-session.js?v=galeria-v3"></script><script type="module" src="../static/app.js?v=studio-import1"></script>
-<script src="../static/studio-updates.js?v=update-dot1" defer></script>
+<script src="../static/studio-updates.js?v=studio-settings1" defer></script>
 <script src="../static/editor-layout.js?v=editor-layout1" defer></script>
 <script src="../static/creator-wizard.js?v=studio-import1" defer></script>
 </body></html>

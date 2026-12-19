@@ -1,8 +1,8 @@
 {
-  "build": 10,
-  "version": "0.1.9 Alfa",
+  "build": 11,
+  "version": "0.1.10 Alfa",
   "notes": [
-    "A seleção e o arrastar de ficheiros usam o mesmo processo de importação.",
-    "A importação mostra imediatamente que está a abrir o vídeo e explica quando o navegador não consegue ler o formato."
+    "As novidades de uma atualização pendente aparecem automaticamente nas Definições.",
+    "O painel separa o tema da aplicação, a versão instalada e a ação de atualizar."
   ]
 }
