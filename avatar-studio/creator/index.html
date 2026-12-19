@@ -2,9 +2,9 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<meta name="avatar-studio-release" content="11"><meta name="avatar-studio-version" content="0.1.10 Alfa">
+<meta name="avatar-studio-release" content="12"><meta name="avatar-studio-version" content="0.1.11 Alfa">
 <title>AQL Avatar Studio — Creator</title>
-<link rel="stylesheet" href="../static/style.css"><link rel="stylesheet" href="../static/creator.css?v=studio-settings1">
+<link rel="stylesheet" href="../static/style.css"><link rel="stylesheet" href="../static/creator.css?v=studio-trim-first1">
 </head>
 <body data-mode="creator">
 <header class="creator-header">
@@ -22,7 +22,7 @@
 <select id="studioGalleryTheme"><option value="dark">Escuro</option><option value="light">Claro</option></select>
 </div>
 <section class="studio-release" aria-labelledby="studioReleaseTitle">
-<div class="studio-release-heading"><h3 id="studioReleaseTitle">Atualizações</h3><span class="studio-version-pill">Instalada <strong id="studioCurrentVersion">0.1.10 Alfa</strong></span></div>
+<div class="studio-release-heading"><h3 id="studioReleaseTitle">Atualizações</h3><span class="studio-version-pill">Instalada <strong id="studioCurrentVersion">0.1.11 Alfa</strong></span></div>
 <p id="studioUpdateState" role="status"></p>
 <section id="studioReleaseNotes" class="studio-release-notes" aria-labelledby="studioReleaseHeading" hidden><h4 id="studioReleaseHeading"></h4><ul id="studioReleaseItems"></ul></section>
 <div class="studio-release-actions"><button class="secondary" id="studioCheckUpdate" type="button">Procurar atualizações</button><button class="bare" id="studioShowNews" type="button" aria-expanded="false" aria-controls="studioReleaseNotes">Notas desta versão</button></div>
@@ -51,17 +51,17 @@
 <section id="studioUploadStage" class="studio-upload-stage" aria-label="Importar vídeo">
 <button id="studioDropVideo" class="studio-drop-video" type="button" aria-describedby="studioDropGuide">
 <svg width="37" height="37" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-<strong>Arrasta ou importa o teu vídeo</strong><span id="studioDropGuide">Corpo inteiro visível · Boa iluminação<br>Até 60 segundos (MP4, MOV)</span>
+<strong>Arrasta ou importa o teu vídeo</strong><span id="studioDropGuide">Corpo inteiro visível · Boa iluminação<br>MP4 ou MOV · Escolhe o excerto no passo seguinte</span>
 <span class="studio-pick-label">Selecionar ficheiro</span>
 </button>
 <button id="studioKeepVideo" class="secondary" type="button" hidden>Continuar com o vídeo atual</button>
 <p id="studioUploadMessage" role="status" aria-live="polite"></p>
 </section>
-<div class="workflow" id="studioCreatorWorkflow" hidden>
+<div class="workflow" id="studioCreatorWorkflow" data-analysis="pending" hidden>
 <div class="maincol">
-<div class="capturebar"><div><h2>Vídeo e movimento</h2><p id="subtitle">Escolhe um vídeo de corpo inteiro, até 60 segundos.</p></div><div class="uploads"><button id="upload" class="secondary" type="button">Substituir vídeo</button></div></div>
+<div class="capturebar"><div><h2>Vídeo e movimento</h2><p id="subtitle">Define o início e o fim do movimento antes de o analisar.</p></div><div class="uploads"><button id="upload" class="secondary" type="button">Substituir vídeo</button></div></div>
 <div class="viewers"><article><div class="panel-top"><span>Vídeo original</span><label class="small"><input id="overlay" type="checkbox" checked> Pontos detetados</label></div><div class="video-body" id="sourceBody"><video id="source" muted playsinline preload="auto"></video><canvas id="landmarks"></canvas><div id="empty" hidden></div></div></article>
-<article><div class="panel-top"><span>Pré-visualização da Inês</span><button id="resetCam" class="bare">Repor vista</button></div><div id="viewport"><div class="viewhint">Arrasta para rodar · zoom para aproximar</div></div></article></div>
+<article class="studio-avatar-preview"><div class="panel-top"><span>Pré-visualização da Inês</span><button id="resetCam" class="bare">Repor vista</button></div><div id="viewport"><div class="viewhint">Arrasta para rodar · zoom para aproximar</div></div></article></div>
 <div class="timeline studio-trim">
 <div class="timeline-title"><strong>Selecionar intervalo</strong><span id="time">00:00 / 00:00</span></div>
 <div class="studio-trim-line">
@@ -74,7 +74,7 @@
 </div>
 <button id="toStart" class="bare" type="button" disabled>Ir ao início</button></div>
 <div class="studio-trim-readout"><span>Início <output id="studioTrimStartValue">0,00 s</output></span><span>Fim <output id="studioTrimEndValue">0,00 s</output></span></div>
-<div hidden><canvas id="coverage" height="18"></canvas><input id="start" type="number" step=".001" value="0" min="0" disabled><input id="end" type="number" step=".001" value="0" min="0" disabled><button id="markStart" type="button" disabled></button><button id="markEnd" type="button" disabled></button></div>
+<div class="studio-analysis-actions"><p id="studioTrimHint" role="status">Seleciona um excerto de até 60 segundos.</p><button id="analyzeClip" class="primary" type="button" disabled>Analisar excerto</button></div><div hidden><canvas id="coverage" height="18"></canvas><input id="start" type="number" step=".001" value="0" min="0" disabled><input id="end" type="number" step=".001" value="0" min="0" disabled><button id="markStart" type="button" disabled></button><button id="markEnd" type="button" disabled></button></div>
 </div>
 <div class="status compact-editor-status" role="status" aria-live="polite"><div><strong id="status"></strong><small id="detail"></small></div><span id="badge" hidden></span></div><div class="editor-review" aria-label="Rever animação">
 <p class="note" id="report"></p>
@@ -87,8 +87,8 @@
 <dialog id="studioSaveDialog" class="studio-dialog editor-save-dialog" aria-labelledby="studioSaveTitle"><div class="form-section"><h2 id="studioSaveTitle">Guardar exercício</h2><label class="field studio-target">Exercício do catálogo a associar <select id="studioExerciseTarget"><option value="">Escolher exercício</option></select></label><label class="field">Nome do exercício<input id="exerciseName" type="text" maxlength="100" placeholder="Ex.: Elevação lateral"></label><label class="field">Categoria<select id="category"><option>Mobilidade</option><option>Força</option><option>Equilíbrio</option><option>Alongamento</option><option>Outro</option></select></label><label class="field">Notas (opcional)<textarea id="exerciseNotes" rows="3" maxlength="600" placeholder="Instruções ou observações"></textarea></label><label class="check"><input type="checkbox" id="reviewed" disabled> Revisei a animação e confirmei o movimento.</label><p class="helper">Confirma que reveste o movimento para guardar a animação. O vídeo original não é enviado.</p><div id="saveMessage" role="status" aria-live="polite"></div><div class="editor-save-actions"><button class="secondary" id="studioCloseSave" type="button">Voltar à pré-visualização</button><button id="saveExercise" class="primary" type="button" disabled>Guardar exercício</button></div></div></dialog>
 </div>
 
-</div></main><script src="../static/gallery-shell.js?v=studio-align1" defer></script><script type="module" src="../static/studio-session.js?v=galeria-v3"></script><script type="module" src="../static/app.js?v=studio-import1"></script>
+</div></main><script src="../static/gallery-shell.js?v=studio-align1" defer></script><script type="module" src="../static/studio-session.js?v=galeria-v3"></script><script type="module" src="../static/app.js?v=studio-trim-first1"></script>
 <script src="../static/studio-updates.js?v=studio-settings1" defer></script>
 <script src="../static/editor-layout.js?v=editor-layout1" defer></script>
-<script src="../static/creator-wizard.js?v=studio-import1" defer></script>
+<script src="../static/creator-wizard.js?v=studio-trim-first1" defer></script>
 </body></html>

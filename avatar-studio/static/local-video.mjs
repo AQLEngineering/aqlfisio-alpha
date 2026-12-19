@@ -29,8 +29,8 @@ export async function loadLocalVideo(video,url){
   video.src=url;
   video.load();
   await waitUntilReady(video,1,16000);
-  if(!Number.isFinite(video.duration)||video.duration<.15||video.duration>60)
-    throw Error('Seleciona um vídeo de 0,15 a 60 segundos.');
+  if(!Number.isFinite(video.duration)||video.duration<.15)
+    throw Error('Seleciona um vídeo com pelo menos 0,15 segundos.');
   if(video.readyState<2&&video.seekable.length){
     try { video.currentTime=Math.min(.01,video.duration/4); } catch {}
   }

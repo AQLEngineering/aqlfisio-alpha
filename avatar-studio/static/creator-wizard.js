@@ -103,6 +103,13 @@
       track.style.setProperty(i?'--clip-end':'--clip-start',total?clamp(values[i]/total,0,1)*100+'%':i?'100%':'0%');
     }
     get('studioTrimStartValue').textContent=stamp(values[0]);get('studioTrimEndValue').textContent=stamp(values[1]);
+    const hint=get('studioTrimHint');
+    const length=Math.max(0,values[1]-values[0]);
+    const exceeded=length>60.0001;
+    const notice=exceeded?'O excerto tem '+stamp(length)+'. Reduz para 60 s ou menos.':
+      total?'Excerto: '+stamp(length)+' · máximo 60 s.':'Seleciona um excerto de até 60 segundos.';
+    hint.dataset.limit=exceeded?'exceeded':'ok';
+    if(hint.textContent!==notice)hint.textContent=notice;
   }
   function setBoundary(i,newValue){
     const total=duration(),input=i?end:start;

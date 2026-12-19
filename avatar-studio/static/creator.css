@@ -265,3 +265,15 @@ body[data-gallery-theme=light] #editorView #viewport{background:#dfe7f3}
 .studio-settings-footer{display:flex;gap:8px;justify-content:flex-end;align-items:center;padding:12px 24px;border-top:1px solid var(--shell-border)}
 .studio-settings-footer .primary{margin:0}
 @media(max-width:420px){.studio-settings-header,.studio-settings-footer{padding-inline:16px}.studio-settings-preference{margin-inline:16px}.studio-settings .studio-release{padding-inline:16px}}
+
+/* Select the local clip before running pose detection. */
+#studioCreatorWorkflow[data-analysis]:not([data-analysis=ready]){grid-template-columns:minmax(0,1fr)}
+#studioCreatorWorkflow[data-analysis]:not([data-analysis=ready]) .creator-form,
+#studioCreatorWorkflow[data-analysis]:not([data-analysis=ready]) .studio-avatar-preview{display:none}
+#studioCreatorWorkflow[data-analysis]:not([data-analysis=ready]) .viewers{grid-template-columns:minmax(0,1fr)}
+#studioCreatorWorkflow[data-analysis]:not([data-analysis=ready]) #sourceBody{height:clamp(235px,42vh,520px)}
+.studio-analysis-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--edit-line);margin-top:8px;padding-top:8px}
+.studio-analysis-actions p{margin:0;color:var(--edit-muted);font-size:12px;line-height:1.4}
+.studio-analysis-actions p[data-limit=exceeded]{color:var(--edit-accent);font-weight:620}
+#analyzeClip{width:auto;min-height:36px;font-size:13px}
+@media(max-width:550px){.studio-analysis-actions{align-items:flex-start;flex-direction:column;gap:6px}#analyzeClip{align-self:flex-end}}
