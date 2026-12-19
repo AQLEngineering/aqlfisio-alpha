@@ -1,1 +1,1 @@
-{"build":16,"version":"0.1.15 Alfa","notes":["A Inês pode rodar e inclinar a cabeça sem alterar o tronco, quando os pontos da cara são fiáveis.","Os pontos do nariz, olhos, orelhas e boca aparecem na sobreposição de movimento."]}
+{"build":17,"version":"0.1.16 Alfa","notes":["Podes sincronizar uma segunda gravação da mesma repetição para ajudar a seguir os braços quando mãos e pés se sobrepõem. As duas gravações ficam no navegador.","A segunda vista experimental não captura os dedos individualmente nem garante apoio da palma no chão."]}
