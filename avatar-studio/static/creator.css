@@ -91,3 +91,37 @@ body[data-mode=creator] .studio-access:has(#studioLogin[hidden]) #studioSessionS
 .editor-back:focus-visible{outline:2px solid var(--shell-icon);outline-offset:3px}
 #library:focus{outline:none}
 @media(max-width:520px){.intro.editor-intro{gap:12px}.editor-back{margin-top:0}}
+
+/* Editor: a blue workspace; the side card stops at Create animation. */
+body[data-mode=creator] #editorView{--edit-surface:#141e30;--edit-raised:#18243a;--edit-deep:#101929;--edit-line:#2b3c58;--edit-fg:#e9f0fd;--edit-muted:#a3b3cb;--edit-accent:#a7c0ff;--accent:var(--edit-accent);accent-color:#779cff}
+#editorView .wizard,#editorView .wizard-steps,#editorView .timeline,#editorView .status,#editorView .viewers article{background:var(--edit-surface);border-color:var(--edit-line)}
+#editorView .panel-top,#editorView .creator-form{background:var(--edit-raised);border-color:var(--edit-line)}
+#editorView .video-body{background:var(--edit-deep)}
+#editorView .wizard-steps li,#editorView .panel-top label,#editorView .bare,#editorView .helper,#editorView .status small,#editorView .capturebar p,#editorView .creator-form label{color:var(--edit-muted)}
+#editorView .wizard-steps li::before{border-color:var(--edit-line);color:var(--edit-muted)}
+#editorView .wizard-steps li.active{color:var(--edit-accent)}
+#editorView .wizard-steps li.active::before{background:#243a65;color:var(--edit-accent);border-color:#3e5a89}
+#editorView .creator-form{align-self:start;margin:24px 24px 0 0;padding:20px;border:1px solid var(--edit-line);border-radius:13px}
+#editorView .creator-form select,#editorView .trimrow input{background:var(--edit-deep);border-color:var(--edit-line);color:var(--edit-fg)}
+#editorView .secondary{background:#21304a;border-color:var(--edit-line);color:var(--edit-fg)}
+#editorView .creator-form #generate{margin:8px 0 0}
+#editorView .creator-form #sv,#editorView #saveMessage{color:var(--edit-accent)}
+#editorView #empty svg{color:#8199c1}
+#editorView .status #badge{background:#233659;color:#bfd0ff}
+.editor-review:has(#report:empty):has(#diagnostic:disabled):has(#studioOpenSave[hidden]){display:none}
+.editor-review{margin-top:12px}
+.editor-review #report:empty,.editor-review #diagnostic:disabled{display:none}
+.editor-review #report{color:var(--edit-muted);white-space:pre-line}
+.editor-review-actions{display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap}
+.editor-save-dialog{width:min(510px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
+.editor-save-dialog .form-section h2{margin-bottom:20px;color:var(--edit-fg)}
+.editor-save-dialog .form-section label,.editor-save-dialog .form-section .helper{color:var(--edit-muted)}
+.editor-save-dialog .form-section select,.editor-save-dialog .form-section input[type=text],.editor-save-dialog .form-section textarea{display:block;width:100%;margin:7px 0 0;color:var(--edit-fg);background:var(--edit-deep);border:1px solid var(--edit-line);border-radius:8px;padding:10px;font:inherit}
+.editor-save-dialog .form-section .studio-target{max-width:none;display:block}
+.editor-save-dialog .form-section #studioExerciseTarget{color:var(--edit-fg);background:var(--edit-deep)}
+.editor-save-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap}
+.editor-save-actions .primary{margin:0}
+.editor-save-actions .secondary{white-space:normal}
+#editorView :focus-visible{outline-color:var(--edit-accent)}
+@media(max-width:1100px){#editorView .creator-form{margin:16px 16px 0 0;padding:16px}}
+@media(max-width:780px){#editorView .creator-form{margin:0 12px 12px}.editor-review-actions{flex-direction:column-reverse;align-items:stretch}.editor-review-actions button{white-space:normal}.editor-save-actions{align-items:stretch}.editor-save-dialog{padding:18px}}

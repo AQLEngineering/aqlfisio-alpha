@@ -1,8 +1,8 @@
 {
-  "build": 3,
-  "version": "0.1.2 Alfa",
+  "build": 4,
+  "version": "0.1.3 Alfa",
   "notes": [
-    "A seta junto ao título do editor volta à galeria.",
-    "O retrato da Inês saiu do cabeçalho; a pré-visualização 3D mantém-se no editor."
+    "O painel lateral azul termina no botão Criar animação.",
+    "Depois de gerar a animação, a gravação abre numa janela própria, abaixo da pré-visualização."
   ]
 }
