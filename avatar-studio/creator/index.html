@@ -2,9 +2,9 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<meta name="avatar-studio-release" content="2"><meta name="avatar-studio-version" content="0.1.1 Alfa">
+<meta name="avatar-studio-release" content="3"><meta name="avatar-studio-version" content="0.1.2 Alfa">
 <title>AQL Avatar Studio — Creator</title>
-<link rel="stylesheet" href="../static/style.css"><link rel="stylesheet" href="../static/creator.css?v=studio-updates1">
+<link rel="stylesheet" href="../static/style.css"><link rel="stylesheet" href="../static/creator.css?v=editor-back1">
 </head>
 <body data-mode="creator">
 <header class="creator-header">
@@ -16,7 +16,7 @@
 </header>
 <dialog id="studioSettings" class="studio-dialog"><form method="dialog"><h2>Definições</h2><label for="studioGalleryTheme">Tema da galeria</label><select id="studioGalleryTheme"><option value="dark">Escuro</option><option value="light">Claro</option></select><section class="studio-release" aria-labelledby="studioReleaseTitle">
 <h3 id="studioReleaseTitle">Atualizações</h3>
-<p>Versão atual: <strong id="studioCurrentVersion">0.1.1 Alfa</strong></p>
+<p>Versão atual: <strong id="studioCurrentVersion">0.1.2 Alfa</strong></p>
 <div class="studio-release-actions"><button class="secondary" id="studioCheckUpdate" type="button">Procurar atualizações</button><button class="bare" id="studioShowNews" type="button" aria-expanded="false" aria-controls="studioReleaseNotes">Ver novidades</button></div>
 <p id="studioUpdateState" role="status"></p><button class="primary" id="studioRefreshVersion" type="button" hidden>Atualizar agora</button>
 <section id="studioReleaseNotes" class="studio-release-notes" aria-label="Notas da versão" hidden><h4 id="studioReleaseHeading"></h4><ul id="studioReleaseItems"></ul></section>
@@ -24,13 +24,16 @@
 <dialog id="studioAccount" class="studio-dialog"><form method="dialog"><h2>Conta</h2><p>E-mail de acesso</p><p id="studioAccountEmail"></p><button class="primary" type="submit" value="close">Fechar</button></form></dialog>
 <main class="creator-main"><section class="studio-access" aria-label="Conta AQL"><form id="studioLogin"><label>E-mail <input type="email" name="email" autocomplete="username" required></label><label>Palavra-passe <input type="password" name="password" autocomplete="current-password" required></label><button class="primary" type="submit">Entrar na Alfa</button></form><p id="studioSessionStatus" role="status" aria-live="polite"></p></section>
 <div id="studioWorkspace" data-cloud-studio="true" hidden>
-<section id="library" class="library studio-gallery" aria-labelledby="galleryTitle"><h1 id="galleryTitle">Galeria</h1><span id="libraryCount" hidden></span>
+<section id="library" tabindex="-1" class="library studio-gallery" aria-labelledby="galleryTitle"><h1 id="galleryTitle">Galeria</h1><span id="libraryCount" hidden></span>
 <div class="studio-gallery-grid">
 <a href="#new" id="studioNewExercise" class="studio-add-card"><span class="studio-plus" aria-hidden="true">+</span><span>Novo exercício</span></a>
 <div id="studioSharedGallery" class="library-list" aria-label="Exercícios guardados"></div>
 <div id="libraryList" class="library-list" hidden></div>
 </div></section><div id="editorView" hidden>
-<section class="intro" id="new"><div><h1>Criar exercício 3D</h1><p>Importa um vídeo, cria a animação e guarda o exercício na tua biblioteca.</p></div><div class="avatar-tag"><img src="../static/portrait.png" alt="Inês, avatar AQL"><div><strong>Inês</strong><small>Avatar AQL</small></div></div></section>
+<section class="intro editor-intro" id="new">
+<a class="editor-back" href="#library" aria-label="Voltar à galeria" title="Voltar à galeria">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+</a><div><h1>Criar exercício 3D</h1><p>Importa um vídeo, cria a animação e guarda o exercício na tua biblioteca.</p></div></section>
 <section class="wizard">
 <ol id="steps" class="wizard-steps"><li class="active">Importar vídeo</li><li>Preparar movimento</li><li>Criar animação</li><li>Guardar exercício</li></ol>
 <div class="workflow">
@@ -46,7 +49,7 @@
 <div hidden><input id="confidence" type="range" value="45" min="20" max="95"><span id="cv"></span><input id="stable" type="checkbox" checked><select id="joint"></select><input id="offset" type="range" value="0"><span id="offsetv"></span><button id="resetOffsets"></button><button id="open"></button><button id="render"></button><a id="downloadGLB" aria-disabled="true"></a><a id="downloadMP4" aria-disabled="true"></a><video id="rendered" hidden></video><span id="health"></span></div>
 </aside></div></section>
 </div>
-<footer id="studioEditorFooter" hidden>Versão de teste · não utilizar para prescrição sem revisão profissional. <a href="#library">Voltar à galeria</a></footer>
+<footer id="studioEditorFooter" hidden>Versão de teste · não utilizar para prescrição sem revisão profissional.</footer>
 </div></main><script src="../static/gallery-shell.js?v=galeria-v3" defer></script><script type="module" src="../static/studio-session.js?v=galeria-v3"></script><script type="module" src="../static/app.js?v=studio-editor2"></script>
 <script src="../static/studio-updates.js?v=studio-updates1" defer></script>
 </body></html>

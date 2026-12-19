@@ -83,3 +83,11 @@ body[data-mode=creator] .studio-access:has(#studioLogin[hidden]) #studioSessionS
 .studio-release-notes ul{margin:0;padding:0 0 0 1.15em}
 .studio-release-notes li{display:list-item;padding:3px 0;color:var(--shell-sub);font-size:13px;line-height:1.5}
 .studio-release-notes li::before{content:none}
+
+/* Keep the gallery return alongside the editor title. */
+.intro.editor-intro{justify-content:flex-start;align-items:flex-start;gap:16px}
+.editor-back{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;margin-top:1px;color:var(--shell-icon);background:var(--shell-card);border:1px solid var(--shell-border);border-radius:11px;text-decoration:none}
+.editor-back:hover{background:var(--shell-hover);border-color:var(--shell-icon)}
+.editor-back:focus-visible{outline:2px solid var(--shell-icon);outline-offset:3px}
+#library:focus{outline:none}
+@media(max-width:520px){.intro.editor-intro{gap:12px}.editor-back{margin-top:0}}

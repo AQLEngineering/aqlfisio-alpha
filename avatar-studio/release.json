@@ -1,9 +1,8 @@
 {
-  "build": 2,
-  "version": "0.1.1 Alfa",
+  "build": 3,
+  "version": "0.1.2 Alfa",
   "notes": [
-    "As Definições mostram a versão atual e deixam procurar atualizações.",
-    "Um ponto azul no perfil e em Definições assinala novidades por ler.",
-    "A galeria abre com um cartão para criar exercícios. A conta fica no menu do perfil."
+    "A seta junto ao título do editor volta à galeria.",
+    "O retrato da Inês saiu do cabeçalho; a pré-visualização 3D mantém-se no editor."
   ]
 }
