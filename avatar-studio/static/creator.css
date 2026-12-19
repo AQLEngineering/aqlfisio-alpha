@@ -30,3 +30,40 @@ body[data-mode=creator] .creator-main > section[aria-label="Conta AQL"]:has(#stu
 body[data-mode=creator] .creator-main > section[aria-label="Conta AQL"]:has(#studioLogin:not([hidden])) label{color:#273e61}
 body[data-mode=creator] .studio-target{color:#d5e0f7}
 body[data-mode=creator] .studio-target select{background:#f5f8ff;color:#203657}
+
+/* Alfa: gallery-first shell, separate from the motion editor. */
+body[data-mode=creator]{--shell-bg:#101827;--shell-header:#141e30;--shell-border:#2b3950;--shell-fg:#f0f4fc;--shell-sub:#aab8cf;--shell-card:#151f32;--shell-hover:#1b2b48;--shell-icon:#aac3ff;background:var(--shell-bg)}
+body[data-studio-view=gallery][data-gallery-theme=light]{color-scheme:light;--shell-bg:#f5f7fb;--shell-header:#fff;--shell-border:#d5deec;--shell-fg:#142239;--shell-sub:#516481;--shell-card:#fff;--shell-hover:#eaf1ff;--shell-icon:#2059bd;color:var(--shell-fg)}
+body[data-mode=creator] .creator-header{height:74px;min-height:0;padding:0 clamp(20px,4vw,56px);flex-wrap:nowrap;gap:14px;background:var(--shell-header);border-color:var(--shell-border)}
+.creator-header .studio-brand{color:var(--shell-fg);font-size:17px;font-weight:650;line-height:1.15;letter-spacing:-.25px}
+.studio-brand small{color:var(--shell-sub);font-size:11px;font-weight:500;letter-spacing:.07em;margin-top:5px}
+.studio-profile{position:relative;flex:none;z-index:5}
+.studio-profile summary{cursor:pointer;list-style:none;border:1px solid var(--shell-border);display:grid;place-items:center;width:42px;height:42px;border-radius:100%;background:var(--shell-card);color:var(--shell-icon);font-weight:650;font-size:13px}
+.studio-profile summary::-webkit-details-marker{display:none}
+.studio-profile summary:hover,.studio-profile[open] summary{background:var(--shell-hover)}
+.studio-profile-panel{position:absolute;inset:calc(100% + 10px) 0 auto auto;width:min(272px,calc(100vw - 40px));background:var(--shell-header);border:1px solid var(--shell-border);border-radius:14px;padding:7px;box-shadow:0 12px 30px #03081839}
+.studio-profile-email{color:var(--shell-sub);font-size:12px;padding:10px 11px 9px;margin:0;overflow-wrap:anywhere}
+.studio-profile-panel button{display:block;width:100%;text-align:left;background:transparent;color:var(--shell-fg);font-size:14px;font-weight:500;padding:10px 11px}
+.studio-profile-panel button:hover{background:var(--shell-hover)}
+.studio-profile-panel .studio-sign-out{border-top:1px solid var(--shell-border);border-radius:0 0 7px 7px;margin-top:4px}
+.studio-gallery{margin:0;padding:clamp(10px,2vw,24px) 0 40px}
+.studio-gallery h1{font-size:clamp(26px,4vw,34px);line-height:1.15;font-weight:620;letter-spacing:-.8px;color:var(--shell-fg);margin:0 0 24px}
+.studio-gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(224px,100%),1fr));gap:16px;align-items:start}
+.studio-gallery-grid>.library-list{display:contents}
+.studio-add-card{min-height:150px;aspect-ratio:1.6;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:11px;border:1px dashed var(--shell-border);border-radius:16px;background:var(--shell-card);text-decoration:none;color:var(--shell-fg);font-size:14px;font-weight:550;transition:background .16s,border-color .16s}
+.studio-add-card:hover{background:var(--shell-hover);border-color:var(--shell-icon)}
+.studio-plus{display:grid;place-items:center;line-height:1;font-size:30px;font-weight:400;width:46px;height:46px;border:1px solid var(--shell-border);border-radius:100%;color:var(--shell-icon);background:var(--shell-hover);padding-bottom:2px}
+.studio-gallery .exercise-card{background:var(--shell-card);color:var(--shell-fg);border-color:var(--shell-border);min-height:150px;align-content:center}
+.studio-gallery .exercise-card p{color:var(--shell-sub)}
+body[data-mode=creator] .studio-access:has(#studioLogin[hidden]):has(#studioSessionStatus:empty){display:none}
+body[data-mode=creator] .studio-access:has(#studioLogin[hidden]) #studioSessionStatus{color:var(--shell-sub)}
+.studio-profile summary:focus-visible,.studio-brand:focus-visible,.studio-profile button:focus-visible,.studio-add-card:focus-visible,.studio-dialog :focus-visible{outline:2px solid var(--shell-icon);outline-offset:3px}
+.studio-dialog{border:1px solid var(--shell-border);border-radius:16px;background:var(--shell-header);color:var(--shell-fg);width:min(360px,calc(100vw - 36px));padding:24px}
+.studio-dialog::backdrop{background:#0409169c}
+.studio-dialog h2{margin:0 0 19px;font-size:21px}
+.studio-dialog p{color:var(--shell-sub);overflow-wrap:anywhere}
+.studio-dialog select{display:block;margin:7px 0 16px;width:100%;padding:10px;border:1px solid var(--shell-border);border-radius:8px;background:var(--shell-card);color:var(--shell-fg)}
+.studio-dialog .primary{margin-top:8px}
+@media(max-width:780px){body[data-mode=creator] .creator-main{padding:20px}.studio-gallery h1{margin-bottom:20px}}
+@media(max-width:520px){.studio-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.studio-add-card,.studio-gallery .exercise-card{min-height:124px;aspect-ratio:auto}.studio-gallery .exercise-card{padding:12px}.studio-gallery .exercise-card button{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.studio-add-card{transition:none}}
