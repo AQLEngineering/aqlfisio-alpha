@@ -1,8 +1,9 @@
 {
-  "build": 5,
-  "version": "0.1.4 Alfa",
+  "build": 6,
+  "version": "0.1.5 Alfa",
   "notes": [
-    "O ponto azul só aparece se existir uma versão mais recente.",
-    "Depois de atualizar, o aviso desaparece e as notas continuam disponíveis nas Definições."
+    "A seleção do intervalo ocupa menos espaço, com ações de início e fim ligadas à posição atual do vídeo.",
+    "O botão de voltar é circular.",
+    "O tema claro ou escuro aplica-se também ao editor. A camisola da Inês ficou azul-lavanda."
   ]
 }

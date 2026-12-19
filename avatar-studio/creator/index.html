@@ -2,9 +2,9 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<meta name="avatar-studio-release" content="5"><meta name="avatar-studio-version" content="0.1.4 Alfa">
+<meta name="avatar-studio-release" content="6"><meta name="avatar-studio-version" content="0.1.5 Alfa">
 <title>AQL Avatar Studio — Creator</title>
-<link rel="stylesheet" href="../static/style.css"><link rel="stylesheet" href="../static/creator.css?v=editor-layout1">
+<link rel="stylesheet" href="../static/style.css"><link rel="stylesheet" href="../static/creator.css?v=studio-theme1">
 </head>
 <body data-mode="creator">
 <header class="creator-header">
@@ -14,9 +14,9 @@
 <div class="studio-profile-panel"><p id="studioProfileEmail" class="studio-profile-email"></p><button id="studioSettingsOpen" type="button">Definições<span class="studio-update-dot" data-update-dot aria-hidden="true" hidden></span></button><button id="studioAccountOpen" type="button">Conta</button><button id="studioSignOut" type="button" class="studio-sign-out" hidden>Sair</button></div>
 </details>
 </header>
-<dialog id="studioSettings" class="studio-dialog"><form method="dialog"><h2>Definições</h2><label for="studioGalleryTheme">Tema da galeria</label><select id="studioGalleryTheme"><option value="dark">Escuro</option><option value="light">Claro</option></select><section class="studio-release" aria-labelledby="studioReleaseTitle">
+<dialog id="studioSettings" class="studio-dialog"><form method="dialog"><h2>Definições</h2><label for="studioGalleryTheme">Tema da aplicação</label><select id="studioGalleryTheme"><option value="dark">Escuro</option><option value="light">Claro</option></select><section class="studio-release" aria-labelledby="studioReleaseTitle">
 <h3 id="studioReleaseTitle">Atualizações</h3>
-<p>Versão atual: <strong id="studioCurrentVersion">0.1.4 Alfa</strong></p>
+<p>Versão atual: <strong id="studioCurrentVersion">0.1.5 Alfa</strong></p>
 <div class="studio-release-actions"><button class="secondary" id="studioCheckUpdate" type="button">Procurar atualizações</button><button class="bare" id="studioShowNews" type="button" aria-expanded="false" aria-controls="studioReleaseNotes">Ver novidades</button></div>
 <p id="studioUpdateState" role="status"></p><button class="primary" id="studioRefreshVersion" type="button" hidden>Atualizar agora</button>
 <section id="studioReleaseNotes" class="studio-release-notes" aria-label="Notas da versão" hidden><h4 id="studioReleaseHeading"></h4><ul id="studioReleaseItems"></ul></section>
@@ -41,8 +41,15 @@
 <div class="capturebar"><div><h2>Vídeo e movimento</h2><p id="subtitle">Escolhe um vídeo de corpo inteiro, até 60 segundos.</p></div><div class="uploads"><label class="sr-only" for="file">Vídeo de exercício</label><input id="file" type="file" accept="video/*,.mov,.mp4" hidden><button id="upload" class="primary">Importar vídeo</button><button id="demo" class="secondary" hidden disabled>Experimentar exemplo</button></div></div>
 <div class="viewers"><article><div class="panel-top"><span>Vídeo original</span><label class="small"><input id="overlay" type="checkbox" checked> Pontos detetados</label></div><div class="video-body" id="sourceBody"><video id="source" playsinline preload="metadata"></video><canvas id="landmarks"></canvas><div id="empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="m17 10 4-2v8l-4-2M9 10v4m-2-2h4"/></svg><strong>Importa o teu vídeo</strong><small>Corpo inteiro · boa iluminação</small></div></div></article>
 <article><div class="panel-top"><span>Pré-visualização da Inês</span><button id="resetCam" class="bare">Repor vista</button></div><div id="viewport"><div class="viewhint">Arrasta para rodar · zoom para aproximar</div></div></article></div>
-<div class="timeline"><div class="timeline-title"><strong>Selecionar intervalo</strong><span id="time">00:00 / 00:00</span></div><div class="transport"><button id="play" class="secondary" disabled>Reproduzir</button><input id="seek" aria-label="Posição do vídeo" type="range" min="0" max="1" value="0" step=".001" disabled><button id="toStart" class="bare" disabled>Início</button></div><canvas id="coverage" height="18"></canvas><div class="trimrow"><label>Início (s)<input id="start" type="number" step=".1" value="0" min="0" disabled></label><label>Fim (s)<input id="end" type="number" step=".1" value="0" min="0" disabled></label><button id="markStart" class="bare" disabled>Marcar início</button><button id="markEnd" class="bare" disabled>Marcar fim</button></div></div>
-<div class="status" role="status" aria-live="polite"><div><strong id="status">Pronto</strong><small id="detail">O vídeo é analisado no teu dispositivo.</small></div><span id="badge">A aguardar vídeo</span></div><div class="editor-review" aria-label="Rever animação">
+<div class="timeline">
+<div class="timeline-title"><strong>Selecionar intervalo</strong><span id="time">00:00 / 00:00</span></div>
+<div class="transport"><button id="play" class="secondary" type="button" disabled>Reproduzir</button><input id="seek" aria-label="Posição do vídeo" type="range" min="0" max="1" value="0" step=".001" disabled><button id="toStart" class="bare" type="button" disabled>Ir ao início</button></div>
+<canvas id="coverage" height="18" aria-hidden="true"></canvas>
+<div class="trimrow">
+<div class="trim-boundary"><label>Início (s)<input id="start" type="number" step=".1" value="0" min="0" disabled></label><button id="markStart" class="secondary trim-mark" type="button" title="Usa a posição atual do vídeo como início" disabled>Definir início aqui</button></div>
+<div class="trim-boundary"><label>Fim (s)<input id="end" type="number" step=".1" value="0" min="0" disabled></label><button id="markEnd" class="secondary trim-mark" type="button" title="Usa a posição atual do vídeo como fim" disabled>Definir fim aqui</button></div>
+</div></div>
+<div class="status compact-editor-status" role="status" aria-live="polite"><div><strong id="status"></strong><small id="detail"></small></div><span id="badge" hidden></span></div><div class="editor-review" aria-label="Rever animação">
 <p class="note" id="report"></p>
 <div class="editor-review-actions"><button id="diagnostic" class="bare" type="button" disabled>Descarregar diagnóstico de movimento</button><button id="studioOpenSave" class="primary" type="button" aria-haspopup="dialog" hidden>Guardar exercício</button></div>
 </div>
@@ -53,7 +60,7 @@
 <dialog id="studioSaveDialog" class="studio-dialog editor-save-dialog" aria-labelledby="studioSaveTitle"><div class="form-section"><h2 id="studioSaveTitle">Guardar exercício</h2><label class="field studio-target">Exercício do catálogo a associar <select id="studioExerciseTarget"><option value="">Escolher exercício</option></select></label><label class="field">Nome do exercício<input id="exerciseName" type="text" maxlength="100" placeholder="Ex.: Elevação lateral"></label><label class="field">Categoria<select id="category"><option>Mobilidade</option><option>Força</option><option>Equilíbrio</option><option>Alongamento</option><option>Outro</option></select></label><label class="field">Notas (opcional)<textarea id="exerciseNotes" rows="3" maxlength="600" placeholder="Instruções ou observações"></textarea></label><label class="check"><input type="checkbox" id="reviewed" disabled> Revisei a animação e confirmei o movimento.</label><p class="helper">Confirma que reveste o movimento para guardar a animação. O vídeo original não é enviado.</p><div id="saveMessage" role="status" aria-live="polite"></div><div class="editor-save-actions"><button class="secondary" id="studioCloseSave" type="button">Voltar à pré-visualização</button><button id="saveExercise" class="primary" type="button" disabled>Guardar exercício</button></div></div></dialog>
 </div>
 <footer id="studioEditorFooter" hidden>Versão de teste · não utilizar para prescrição sem revisão profissional.</footer>
-</div></main><script src="../static/gallery-shell.js?v=galeria-v3" defer></script><script type="module" src="../static/studio-session.js?v=galeria-v3"></script><script type="module" src="../static/app.js?v=studio-editor2"></script>
+</div></main><script src="../static/gallery-shell.js?v=galeria-v3" defer></script><script type="module" src="../static/studio-session.js?v=galeria-v3"></script><script type="module" src="../static/app.js?v=studio-theme1"></script>
 <script src="../static/studio-updates.js?v=update-dot1" defer></script>
 <script src="../static/editor-layout.js?v=editor-layout1" defer></script>
 </body></html>

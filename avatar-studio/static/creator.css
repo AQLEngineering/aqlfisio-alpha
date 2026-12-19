@@ -33,7 +33,7 @@ body[data-mode=creator] .studio-target select{background:#f5f8ff;color:#203657}
 
 /* Alfa: gallery-first shell, separate from the motion editor. */
 body[data-mode=creator]{--shell-bg:#101827;--shell-header:#141e30;--shell-border:#2b3950;--shell-fg:#f0f4fc;--shell-sub:#aab8cf;--shell-card:#151f32;--shell-hover:#1b2b48;--shell-icon:#aac3ff;background:var(--shell-bg)}
-body[data-studio-view=gallery][data-gallery-theme=light]{color-scheme:light;--shell-bg:#f5f7fb;--shell-header:#fff;--shell-border:#d5deec;--shell-fg:#142239;--shell-sub:#516481;--shell-card:#fff;--shell-hover:#eaf1ff;--shell-icon:#2059bd;color:var(--shell-fg)}
+body[data-gallery-theme=light]{color-scheme:light;--shell-bg:#f5f7fb;--shell-header:#fff;--shell-border:#d5deec;--shell-fg:#142239;--shell-sub:#516481;--shell-card:#fff;--shell-hover:#eaf1ff;--shell-icon:#2059bd;color:var(--shell-fg)}
 body[data-mode=creator] .creator-header{height:74px;min-height:0;padding:0 clamp(20px,4vw,56px);flex-wrap:nowrap;gap:14px;background:var(--shell-header);border-color:var(--shell-border)}
 .creator-header .studio-brand{color:var(--shell-fg);font-size:17px;font-weight:650;line-height:1.15;letter-spacing:-.25px}
 .studio-brand small{color:var(--shell-sub);font-size:11px;font-weight:500;letter-spacing:.07em;margin-top:5px}
@@ -125,3 +125,49 @@ body[data-mode=creator] #editorView{--edit-surface:#141e30;--edit-raised:#18243a
 #editorView :focus-visible{outline-color:var(--edit-accent)}
 @media(max-width:1100px){#editorView .creator-form{margin:16px 16px 0 0;padding:16px}}
 @media(max-width:780px){#editorView .creator-form{margin:0 12px 12px}.editor-review-actions{flex-direction:column-reverse;align-items:stretch}.editor-review-actions button{white-space:normal}.editor-save-actions{align-items:stretch}.editor-save-dialog{padding:18px}}
+
+/* Compact transport and boundary controls. */
+#editorView .timeline{margin-top:12px;padding:12px 14px}
+#editorView .timeline-title{justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;font-variant-numeric:tabular-nums}
+#editorView .transport{gap:9px;margin-top:6px}
+#editorView .transport button{min-height:32px;padding:5px 9px;font-size:12px}
+#editorView .transport input{min-width:0}
+#editorView #coverage{display:none;margin:5px 0 0;width:100%;height:4px;border-radius:4px}
+#editorView .timeline:has(#start:not(:disabled)) #coverage{display:block}
+#editorView .trimrow{gap:9px 16px;margin-top:8px;color:var(--edit-muted)}
+#editorView .trim-boundary{display:flex;align-items:center;gap:7px;min-width:0}
+#editorView .trim-boundary label{gap:5px;font-size:12px;white-space:nowrap}
+#editorView .trim-boundary input{width:63px;height:32px;font-size:12px;padding:4px 6px}
+#editorView .trim-mark{min-height:32px;padding:5px 8px;font-size:12px;color:#c5d4fb;border-color:#485f88}
+#editorView .trim-mark:not(:disabled):hover{background:#2b4068}
+#editorView .trim-mark:disabled{opacity:.55}
+#editorView .compact-editor-status{min-height:0;margin-top:8px;padding:6px 2px 0;border:0;background:transparent;font-size:12px}
+#editorView .compact-editor-status:has(#status:empty){display:none}
+#editorView .compact-editor-status small{margin-top:3px;font-size:12px}
+@media(max-width:550px){
+ #editorView .timeline{padding:10px}
+ #editorView .trimrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #editorView .trim-boundary{display:grid;gap:4px;justify-items:stretch}
+ #editorView .trim-boundary input{width:50px}
+ #editorView .trim-mark{white-space:normal;line-height:1.2}
+ #editorView .transport{gap:5px}
+}
+
+/* Match the header profile shape without shrinking the back target. */
+#editorView .editor-back{border-radius:50%}
+@media(max-width:550px){
+ #editorView .timeline{padding:8px 10px}
+ #editorView .transport{margin-top:4px}
+ #editorView .trimrow{margin-top:5px}
+ #editorView .trim-mark,#editorView .trim-boundary input{min-height:30px;height:30px}
+}
+
+/* The selected theme applies to the whole app, including the editor. */
+body[data-gallery-theme=light] #editorView{--edit-surface:#fff;--edit-raised:#eef3fb;--edit-deep:#f8faff;--edit-line:#c5d3e8;--edit-fg:#142239;--edit-muted:#455b7a;--edit-accent:#2155b3;color:var(--edit-fg);accent-color:#345fc5}
+body[data-gallery-theme=light] #editorView .trim-mark,body[data-gallery-theme=light] #editorView .secondary{background:#e8effb;color:#254477;border-color:#acc0e0}
+body[data-gallery-theme=light] #editorView .trim-mark:not(:disabled):hover{background:#dbe8ff}
+body[data-gallery-theme=light] #editorView .wizard-steps li.active::before{background:#e1ebff;color:#244a92;border-color:#a9bfeb}
+body[data-gallery-theme=light] #editorView .timeline-title span,body[data-gallery-theme=light] #editorView .intro p,body[data-gallery-theme=light] #editorView #empty strong,body[data-gallery-theme=light] #editorView #empty small,body[data-gallery-theme=light] #studioEditorFooter{color:var(--shell-sub)}
+body[data-gallery-theme=light] #editorView .viewhint{color:#405777;background:#f6f9ffdd}
+body[data-gallery-theme=light] #editorView .video-body{background:#e6edf9}
+body[data-gallery-theme=light] #editorView #viewport{background:#dfe7f3}
