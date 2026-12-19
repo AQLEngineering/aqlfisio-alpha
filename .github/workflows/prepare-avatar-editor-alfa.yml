@@ -1,0 +1,45 @@
+name: Prepare Avatar Studio editor Alfa
+on:
+  push:
+    branches:
+      - prepare/avatar-editor-package-20261219
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 8
+      - name: Verify the approved compiled package
+        run: |
+          set -euo pipefail
+          cat .avatar-preview-package/part-* > "$RUNNER_TEMP/avatar.zip"
+          echo "3b0e25869605abe8f76bebcadf6617e98d5fdc2f0b1b2d373fa4855bf73d399e  $RUNNER_TEMP/avatar.zip" | sha256sum -c
+          python3 - <<'PY'
+          import os,stat
+          from pathlib import Path,PurePosixPath
+          from zipfile import ZipFile
+          out=Path(os.environ["RUNNER_TEMP"])/"avatar-studio"
+          with ZipFile(out.parent/"avatar.zip") as z:
+              for item in z.infolist():
+                  p=PurePosixPath(item.filename)
+                  if p.is_absolute() or ".." in p.parts or stat.S_ISLNK(item.external_attr >> 16):
+                      raise ValueError(item.filename)
+              z.extractall(out)
+          assert "Criar o primeiro exercício" in (out/"creator/index.html").read_text()
+          assert (out/"static/studio-session.js").stat().st_size>10000
+          assert (out/"avatar.glb").stat().st_size>1000000
+          PY
+      - name: Make a deployable commit on the authorized Alfa base
+        run: |
+          set -euo pipefail
+          git switch --detach 7a694bb171e47054d9ee2f44fc24ee1516fddc65
+          [[ "$(git rev-parse HEAD)" == "7a694bb171e47054d9ee2f44fc24ee1516fddc65" ]]
+          rm -rf avatar-studio
+          cp -a "$RUNNER_TEMP/avatar-studio" ./avatar-studio
+          git add -- avatar-studio
+          [[ -z "$(git diff --cached --name-only | grep -v '^avatar-studio/' || true)" ]]
+          git -c user.name="AQL Preview Automation" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Disponibilizar editor Avatar Studio na Alfa protegida"
+          git push origin HEAD:refs/heads/prepare/avatar-editor-deploy-ready-20261219
