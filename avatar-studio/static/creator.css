@@ -67,3 +67,19 @@ body[data-mode=creator] .studio-access:has(#studioLogin[hidden]) #studioSessionS
 @media(max-width:780px){body[data-mode=creator] .creator-main{padding:20px}.studio-gallery h1{margin-bottom:20px}}
 @media(max-width:520px){.studio-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.studio-add-card,.studio-gallery .exercise-card{min-height:124px;aspect-ratio:auto}.studio-gallery .exercise-card{padding:12px}.studio-gallery .exercise-card button{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.studio-add-card{transition:none}}
+
+.studio-profile summary{position:relative}
+.studio-update-dot{display:inline-block;width:8px;height:8px;background:#6292ff;border-radius:50%;flex:none}
+.studio-profile .profile-update-dot{position:absolute;inset:1px 0 auto auto;width:10px;height:10px;box-shadow:0 0 0 2px var(--shell-header)}
+.studio-profile-panel #studioSettingsOpen{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#studioSettings{width:min(490px,calc(100vw - 36px));max-height:calc(100dvh - 36px);overflow:auto}
+.studio-release{border-top:1px solid var(--shell-border);margin-top:19px;padding-top:16px}
+.studio-release h3,.studio-release-notes h4{margin:0 0 9px;font-size:15px;font-weight:650}
+.studio-release p{line-height:1.55;margin:5px 0 10px}
+.studio-release-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.studio-release .bare{color:var(--shell-icon)}
+#studioUpdateState:empty{display:none}
+.studio-release-notes{margin:14px 0 8px;padding:13px;border:1px solid var(--shell-border);border-radius:11px;background:var(--shell-card)}
+.studio-release-notes ul{margin:0;padding:0 0 0 1.15em}
+.studio-release-notes li{display:list-item;padding:3px 0;color:var(--shell-sub);font-size:13px;line-height:1.5}
+.studio-release-notes li::before{content:none}
