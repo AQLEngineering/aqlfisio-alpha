@@ -361,3 +361,24 @@ body[data-gallery-theme=light] #editorView #viewport{background:#dfe7f3}
 #editorView #studioPropAdjustments input[type=range]{display:block;width:100%;height:20px;margin:0 0 2px;accent-color:var(--edit-accent)}
 #editorView #studioPropReset{font-size:12px;padding:4px 0}
 #editorView #studioPropAdjustments .helper{font-size:11px;margin:2px 0 0}
+
+.studio-gallery-grid{align-items:stretch;grid-auto-rows:1fr}
+.studio-gallery-grid .studio-add-card,.studio-gallery-grid .exercise-card{box-sizing:border-box;min-height:clamp(154px,15vw,184px);height:100%;aspect-ratio:auto}
+.studio-gallery-grid .exercise-card{border-radius:16px;align-content:center;overflow-wrap:anywhere}
+.studio-gallery-grid .exercise-card button{white-space:normal}
+.studio-edit-scene{box-sizing:border-box;width:min(920px,calc(100vw - 28px));max-height:calc(100dvh - 28px)}
+.studio-edit-scene header h2{margin-bottom:3px}
+.studio-edit-scene header p{margin:0 0 15px}
+.studio-edit-scene-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(192px,1fr);gap:16px}
+#studioEditSceneViewport{height:clamp(215px,47vh,410px);min-width:0;background:#171d28;border-radius:10px;overflow:hidden}
+#studioEditSceneViewport canvas{display:block;width:100%;height:100%;touch-action:none}
+.studio-edit-playback{display:flex;align-items:center;gap:8px;margin-top:8px}
+.studio-edit-playback input,.studio-edit-scene-controls input[type=range]{width:100%;accent-color:var(--shell-icon)}
+.studio-edit-scene-controls{min-width:0;padding:12px;border:1px solid var(--shell-border);border-radius:10px}
+.studio-edit-scene-controls label{display:flex;justify-content:space-between;font-size:13px}
+.studio-edit-scene-controls input[type=range]{display:block;margin:4px 0 8px}
+.studio-edit-scene-controls output{color:var(--shell-icon);font-variant-numeric:tabular-nums;white-space:nowrap}
+.studio-edit-scene-controls p{margin:9px 0 0;font-size:12px}
+#studioEditSceneStatus{min-height:19px;margin:9px 0;font-size:13px}
+.studio-edit-scene .editor-save-actions button{margin-top:0}
+@media(max-width:640px){.studio-edit-scene-grid{grid-template-columns:1fr}.studio-edit-scene{padding:16px}.studio-gallery-grid .studio-add-card,.studio-gallery-grid .exercise-card{min-height:146px}}
