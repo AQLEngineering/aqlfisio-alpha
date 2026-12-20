@@ -1,12 +1,23 @@
 {
-  "buildId": "2026-12-20T10:49:48.186Z",
+  "buildId": "2026-12-20T11:17:54.927Z",
   "channel": "alpha",
   "apps": {
-    "fisio": "1.15.571",
+    "fisio": "1.15.572",
     "tasks": "1.0.2",
     "visionLab": "1.0.94"
   },
   "fisioSpanishReleases": [
+    {
+      "version": "1.15.572",
+      "date": "20 dezembro 2026",
+      "title": "Mover puntos del mapa corporal",
+      "changes": [
+        {
+          "type": "Melhoria",
+          "text": "Haz clic para editar o arrastra para mover un punto, con ratón o toque."
+        }
+      ]
+    },
     {
       "version": "1.15.571",
       "date": "20 dezembro 2026",
@@ -249,6 +260,17 @@
   ],
   "releases": {
     "fisio": [
+      {
+        "version": "1.15.572",
+        "date": "20 dezembro 2026",
+        "title": "Mover pontos no mapa corporal",
+        "changes": [
+          {
+            "type": "Melhoria",
+            "text": "Clica para editar ou arrasta para mover o ponto, com rato ou toque."
+          }
+        ]
+      },
       {
         "version": "1.15.571",
         "date": "20 dezembro 2026",
