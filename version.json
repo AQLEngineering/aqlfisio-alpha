@@ -1,12 +1,23 @@
 {
-  "buildId": "2026-12-20T11:17:54.927Z",
+  "buildId": "2026-12-20T13:36:42.884Z",
   "channel": "alpha",
   "apps": {
-    "fisio": "1.15.572",
+    "fisio": "1.15.577",
     "tasks": "1.0.2",
     "visionLab": "1.0.94"
   },
   "fisioSpanishReleases": [
+    {
+      "version": "1.15.577",
+      "date": "20 dezembro 2026",
+      "title": "Dictado clínico en sesión",
+      "changes": [
+        {
+          "type": "Melhoria",
+          "text": "Acceso al dictado en la sesión en curso, con la nota clínica primero y el mapa corporal a un toque."
+        }
+      ]
+    },
     {
       "version": "1.15.572",
       "date": "20 dezembro 2026",
@@ -260,6 +271,17 @@
   ],
   "releases": {
     "fisio": [
+      {
+        "version": "1.15.577",
+        "date": "20 dezembro 2026",
+        "title": "Ditado clínico na sessão",
+        "changes": [
+          {
+            "type": "Melhoria",
+            "text": "Atalho para o ditado na sessão em curso, com a nota clínica primeiro e o mapa corporal a um toque."
+          }
+        ]
+      },
       {
         "version": "1.15.572",
         "date": "20 dezembro 2026",
