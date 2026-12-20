@@ -1,12 +1,23 @@
 {
-  "buildId": "2026-12-20T17:08:14.189Z",
+  "buildId": "2026-12-20T17:15:37.115Z",
   "channel": "alpha",
   "apps": {
-    "fisio": "1.15.580",
+    "fisio": "1.15.581",
     "tasks": "1.0.2",
     "visionLab": "1.0.94"
   },
   "fisioSpanishReleases": [
+    {
+      "version": "1.15.581",
+      "date": "20 dezembro 2026",
+      "title": "Tutorial por tareas en la pantalla",
+      "changes": [
+        {
+          "type": "Melhoria",
+          "text": "Elige el menú, el apartado y la tarea. Las indicaciones aparecen junto al control sin oscurecer la pantalla."
+        }
+      ]
+    },
     {
       "version": "1.15.580",
       "date": "20 dezembro 2026",
@@ -304,6 +315,17 @@
   ],
   "releases": {
     "fisio": [
+      {
+        "version": "1.15.581",
+        "date": "20 dezembro 2026",
+        "title": "Tutorial por tarefas no próprio ecrã",
+        "changes": [
+          {
+            "type": "Melhoria",
+            "text": "Escolha o menu, a subárea e a tarefa. As dicas aparecem junto do controlo sem escurecer o ecrã."
+          }
+        ]
+      },
       {
         "version": "1.15.580",
         "date": "20 dezembro 2026",
