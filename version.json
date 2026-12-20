@@ -1,12 +1,23 @@
 {
-  "buildId": "2026-12-20T14:43:30.278Z",
+  "buildId": "2026-12-20T17:00:34.439Z",
   "channel": "alpha",
   "apps": {
-    "fisio": "1.15.578",
+    "fisio": "1.15.579",
     "tasks": "1.0.2",
     "visionLab": "1.0.94"
   },
   "fisioSpanishReleases": [
+    {
+      "version": "1.15.579",
+      "date": "20 dezembro 2026",
+      "title": "Ayuda de LIA y tutorial por tema",
+      "changes": [
+        {
+          "type": "Melhoria",
+          "text": "La ayuda de LIA consulta la base de conocimiento y el tutorial abre solo el tema elegido."
+        }
+      ]
+    },
     {
       "version": "1.15.578",
       "date": "20 dezembro 2026",
@@ -282,6 +293,17 @@
   ],
   "releases": {
     "fisio": [
+      {
+        "version": "1.15.579",
+        "date": "20 dezembro 2026",
+        "title": "Ajuda da LIA e tutorial por tema",
+        "changes": [
+          {
+            "type": "Melhoria",
+            "text": "A Ajuda da LIA consulta a base de conhecimento e o tutorial abre só o tema escolhido."
+          }
+        ]
+      },
       {
         "version": "1.15.578",
         "date": "20 dezembro 2026",
