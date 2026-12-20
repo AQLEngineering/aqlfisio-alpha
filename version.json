@@ -1,12 +1,23 @@
 {
-  "buildId": "2026-12-20T17:00:34.439Z",
+  "buildId": "2026-12-20T17:08:14.189Z",
   "channel": "alpha",
   "apps": {
-    "fisio": "1.15.579",
+    "fisio": "1.15.580",
     "tasks": "1.0.2",
     "visionLab": "1.0.94"
   },
   "fisioSpanishReleases": [
+    {
+      "version": "1.15.580",
+      "date": "20 dezembro 2026",
+      "title": "Botón de actualización de la aplicación",
+      "changes": [
+        {
+          "type": "Melhoria",
+          "text": "El botón de actualizar la aplicación es distinto del de recargar la agenda."
+        }
+      ]
+    },
     {
       "version": "1.15.579",
       "date": "20 dezembro 2026",
@@ -293,6 +304,17 @@
   ],
   "releases": {
     "fisio": [
+      {
+        "version": "1.15.580",
+        "date": "20 dezembro 2026",
+        "title": "Botão de atualização da aplicação",
+        "changes": [
+          {
+            "type": "Melhoria",
+            "text": "O botão de atualização distingue-se do botão de refrescar a agenda."
+          }
+        ]
+      },
       {
         "version": "1.15.579",
         "date": "20 dezembro 2026",
