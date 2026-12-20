@@ -1,12 +1,23 @@
 {
-  "buildId": "2026-12-20T13:36:42.884Z",
+  "buildId": "2026-12-20T14:43:30.278Z",
   "channel": "alpha",
   "apps": {
-    "fisio": "1.15.577",
+    "fisio": "1.15.578",
     "tasks": "1.0.2",
     "visionLab": "1.0.94"
   },
   "fisioSpanishReleases": [
+    {
+      "version": "1.15.578",
+      "date": "20 dezembro 2026",
+      "title": "Revisión del dictado clínico",
+      "changes": [
+        {
+          "type": "Melhoria",
+          "text": "El dictado preselecciona los datos para revisar y aplica la intensidad al punto y al dolor global cuando hay una sola localización."
+        }
+      ]
+    },
     {
       "version": "1.15.577",
       "date": "20 dezembro 2026",
@@ -271,6 +282,17 @@
   ],
   "releases": {
     "fisio": [
+      {
+        "version": "1.15.578",
+        "date": "20 dezembro 2026",
+        "title": "Revisão do ditado clínico",
+        "changes": [
+          {
+            "type": "Melhoria",
+            "text": "O ditado pré-seleciona o que está pronto para rever e aplica a intensidade ao ponto e à dor global quando há uma única localização."
+          }
+        ]
+      },
       {
         "version": "1.15.577",
         "date": "20 dezembro 2026",
