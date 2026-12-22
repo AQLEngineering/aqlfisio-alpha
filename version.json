@@ -1,8 +1,8 @@
 {
-  "buildId": "2026-12-22T12:10:59.868Z",
+  "buildId": "2026-12-22T12:31:42.887Z",
   "channel": "alpha",
   "apps": {
-    "fisio": "1.15.586",
+    "fisio": "1.15.587",
     "tasks": "1.0.2",
     "visionLab": "1.0.94"
   },
@@ -239,6 +239,17 @@
   "releases": {
     "fisio": [
       {
+        "version": "1.15.587",
+        "date": "22 dezembro 2026",
+        "title": "Catálogo comercial de simulação",
+        "changes": [
+          {
+            "type": "Melhoria",
+            "text": "Os preços da adesão e do configurador usam a mesma proposta, com promoção e preço normal. A pergunta sobre o número de utilizadores foi retirada."
+          }
+        ]
+      },
+      {
         "version": "1.15.586",
         "date": "22 dezembro 2026",
         "title": "Entrada do AQL Fisio",
@@ -452,17 +463,6 @@
           {
             "type": "Melhoria",
             "text": "A edição da cobertura usa só o lápis. Cancelar e Guardar cobertura ficam num rodapé visível enquanto percorre o formulário."
-          }
-        ]
-      },
-      {
-        "version": "1.15.563",
-        "date": "12 dezembro 2026",
-        "title": "Ditado com feedback de voz em direto",
-        "changes": [
-          {
-            "type": "Melhoria",
-            "text": "A onda reage à fala e para nas pausas. O texto em direto desvanece sem se perder na transcrição para revisão."
           }
         ]
       }
