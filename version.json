@@ -1,8 +1,8 @@
 {
-  "buildId": "2026-12-22T12:43:30.978Z",
+  "buildId": "2026-12-22T13:17:17.530Z",
   "channel": "alpha",
   "apps": {
-    "fisio": "1.15.588",
+    "fisio": "1.15.589",
     "tasks": "1.0.2",
     "visionLab": "1.0.94"
   },
@@ -239,6 +239,17 @@
   "releases": {
     "fisio": [
       {
+        "version": "1.15.589",
+        "date": "22 dezembro 2026",
+        "title": "Simulação adaptada ao desktop",
+        "changes": [
+          {
+            "type": "Melhoria",
+            "text": "Escolha de planos e configuração usam a largura do ecrã, com navegação visível e layout adaptado a telemóvel."
+          }
+        ]
+      },
+      {
         "version": "1.15.588",
         "date": "22 dezembro 2026",
         "title": "Simular sem compromisso",
@@ -452,17 +463,6 @@
           {
             "type": "Melhoria",
             "text": "Use o ícone de câmara para escolher o dispositivo. Os detalhes técnicos aparecem apenas nas sessões na clínica."
-          }
-        ]
-      },
-      {
-        "version": "1.15.565",
-        "date": "16 dezembro 2026",
-        "title": "Natal no AQL Fisio",
-        "changes": [
-          {
-            "type": "Melhoria",
-            "text": "Em dezembro e até 6 de janeiro, a animação de entrada ganha um gorro de Natal e estrelas a brilhar."
           }
         ]
       }
