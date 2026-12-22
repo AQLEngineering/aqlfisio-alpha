@@ -1,8 +1,8 @@
 {
-  "buildId": "2026-12-22T11:06:04.272Z",
+  "buildId": "2026-12-22T11:38:07.034Z",
   "channel": "alpha",
   "apps": {
-    "fisio": "1.15.584",
+    "fisio": "1.15.585",
     "tasks": "1.0.2",
     "visionLab": "1.0.94"
   },
@@ -239,6 +239,17 @@
   "releases": {
     "fisio": [
       {
+        "version": "1.15.585",
+        "date": "22 dezembro 2026",
+        "title": "Wizard de plano mais simples",
+        "changes": [
+          {
+            "type": "Melhoria",
+            "text": "Ajuste um plano existente, escolha canais de comunicação e módulos, e veja os créditos propostos. Navegação e ecrãs compactos."
+          }
+        ]
+      },
+      {
         "version": "1.15.584",
         "date": "22 dezembro 2026",
         "title": "Configurador de plano à medida",
@@ -452,21 +463,6 @@
           {
             "type": "Correção",
             "text": "Os dedos ficam visíveis em todos os ângulos do modelo, sem deslocar os pontos já registados."
-          }
-        ]
-      },
-      {
-        "version": "1.15.561",
-        "date": "12 dezembro 2026",
-        "title": "Câmara e enquadramento dos exercícios",
-        "changes": [
-          {
-            "type": "Correção",
-            "text": "A preparação já não escurece a imagem e o modo automático mantém a câmara escolhida ao permitir o acesso."
-          },
-          {
-            "type": "Melhoria",
-            "text": "Em Sentar e levantar, veja o traçado da perna durante a preparação, sem contar repetições."
           }
         ]
       }
