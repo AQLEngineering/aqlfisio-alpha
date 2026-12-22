@@ -1,8 +1,8 @@
 {
-  "buildId": "2026-12-22T11:38:07.034Z",
+  "buildId": "2026-12-22T12:10:59.868Z",
   "channel": "alpha",
   "apps": {
-    "fisio": "1.15.585",
+    "fisio": "1.15.586",
     "tasks": "1.0.2",
     "visionLab": "1.0.94"
   },
@@ -239,6 +239,17 @@
   "releases": {
     "fisio": [
       {
+        "version": "1.15.586",
+        "date": "22 dezembro 2026",
+        "title": "Entrada do AQL Fisio",
+        "changes": [
+          {
+            "type": "Melhoria",
+            "text": "A entrada de clientes deixa de mostrar o acesso administrativo interno."
+          }
+        ]
+      },
+      {
         "version": "1.15.585",
         "date": "22 dezembro 2026",
         "title": "Wizard de plano mais simples",
@@ -452,17 +463,6 @@
           {
             "type": "Melhoria",
             "text": "A onda reage à fala e para nas pausas. O texto em direto desvanece sem se perder na transcrição para revisão."
-          }
-        ]
-      },
-      {
-        "version": "1.15.562",
-        "date": "12 dezembro 2026",
-        "title": "Mãos completas no mapa corporal",
-        "changes": [
-          {
-            "type": "Correção",
-            "text": "Os dedos ficam visíveis em todos os ângulos do modelo, sem deslocar os pontos já registados."
           }
         ]
       }
