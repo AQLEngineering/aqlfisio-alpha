@@ -1,12 +1,23 @@
 {
-  "buildId": "2026-12-20T17:15:37.115Z",
+  "buildId": "2026-12-22T09:52:51.297Z",
   "channel": "alpha",
   "apps": {
-    "fisio": "1.15.581",
+    "fisio": "1.15.582",
     "tasks": "1.0.2",
     "visionLab": "1.0.94"
   },
   "fisioSpanishReleases": [
+    {
+      "version": "1.15.582",
+      "date": "22 dezembro 2026",
+      "title": "Planes por funcionalidades",
+      "changes": [
+        {
+          "type": "Melhoria",
+          "text": "Vista previa Alfa: equipo sin límite y simulación de alerta interna de soporte."
+        }
+      ]
+    },
     {
       "version": "1.15.581",
       "date": "20 dezembro 2026",
@@ -315,6 +326,17 @@
   ],
   "releases": {
     "fisio": [
+      {
+        "version": "1.15.582",
+        "date": "22 dezembro 2026",
+        "title": "Planos por funcionalidades",
+        "changes": [
+          {
+            "type": "Melhoria",
+            "text": "Pré-visualização Alfa: profissionais e acessos simultâneos sem limite, dimensão recomendada e simulação de alerta de suporte."
+          }
+        ]
+      },
       {
         "version": "1.15.581",
         "date": "20 dezembro 2026",
