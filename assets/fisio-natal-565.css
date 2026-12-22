@@ -1,0 +1,22 @@
+.fisio-santa {
+  transform-origin: 128px 30px;
+  filter: drop-shadow(0 3px 3px #001c4055);
+  animation: fisio-hat-drop .65s .82s backwards;
+}
+@keyframes fisio-hat-drop {
+  0% { opacity: 0; transform: translateY(-42px) rotate(9deg); }
+  65% { opacity: 1; transform: translateY(3px) rotate(-2deg); }
+  100% { opacity: 1; transform: none; }
+}
+.fisio-twinkle {
+  filter: drop-shadow(0 0 4px #fff3bd);
+  animation: fisio-star-glow 1.95s ease-in-out infinite backwards;
+}
+@keyframes fisio-star-glow {
+  0%, 100% { opacity: 0; transform: scale(.25) rotate(-16deg); }
+  40% { opacity: 1; transform: scale(1.05); }
+  72% { opacity: .4; transform: scale(.65) rotate(12deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fisio-santa, .fisio-twinkle { animation: none; }
+}
