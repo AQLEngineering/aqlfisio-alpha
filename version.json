@@ -1,8 +1,8 @@
 {
-  "buildId": "2026-12-22T13:37:07.754Z",
+  "buildId": "2026-12-22T15:29:58.037Z",
   "channel": "alpha",
   "apps": {
-    "fisio": "1.15.590",
+    "fisio": "1.15.591",
     "tasks": "1.0.2",
     "visionLab": "1.0.94"
   },
@@ -239,6 +239,17 @@
   "releases": {
     "fisio": [
       {
+        "version": "1.15.591",
+        "date": "22 dezembro 2026",
+        "title": "Simulação de plano em telemóvel",
+        "changes": [
+          {
+            "type": "Melhoria",
+            "text": "O configurador apresenta navegação adaptada aos ecrãs pequenos, sem comprimir a indicação do passo nem os botões."
+          }
+        ]
+      },
+      {
         "version": "1.15.590",
         "date": "22 dezembro 2026",
         "title": "O meu plano",
@@ -448,21 +459,6 @@
           {
             "type": "Melhoria",
             "text": "Arraste com o rato ou o dedo para ver o exercício de qualquer lado. Pode repor a vista inicial e observar a posição das mãos e dos pés durante o movimento."
-          }
-        ]
-      },
-      {
-        "version": "1.15.567",
-        "date": "17 dezembro 2026",
-        "title": "Exercícios com avatar",
-        "changes": [
-          {
-            "type": "Novidade",
-            "text": "Crie uma demonstração animada de cotovelo, joelho ou ombro a partir de uma repetição ou de um modelo. Reveja o movimento e guarde-o no seu catálogo."
-          },
-          {
-            "type": "Privacidade",
-            "text": "O vídeo usado para animar o avatar fica no dispositivo. O plano recebe apenas os parâmetros do movimento e as instruções."
           }
         ]
       }
