@@ -1,8 +1,8 @@
 {
-  "buildId": "2026-12-22T13:17:17.530Z",
+  "buildId": "2026-12-22T13:37:07.754Z",
   "channel": "alpha",
   "apps": {
-    "fisio": "1.15.589",
+    "fisio": "1.15.590",
     "tasks": "1.0.2",
     "visionLab": "1.0.94"
   },
@@ -239,6 +239,17 @@
   "releases": {
     "fisio": [
       {
+        "version": "1.15.590",
+        "date": "22 dezembro 2026",
+        "title": "O meu plano",
+        "changes": [
+          {
+            "type": "Melhoria",
+            "text": "Resumo do plano contratado e módulos ativos, com configuração modular e comparação do preço atual e da proposta."
+          }
+        ]
+      },
+      {
         "version": "1.15.589",
         "date": "22 dezembro 2026",
         "title": "Simulação adaptada ao desktop",
@@ -452,17 +463,6 @@
           {
             "type": "Privacidade",
             "text": "O vídeo usado para animar o avatar fica no dispositivo. O plano recebe apenas os parâmetros do movimento e as instruções."
-          }
-        ]
-      },
-      {
-        "version": "1.15.566",
-        "date": "17 dezembro 2026",
-        "title": "Escolha de câmara no AQL Move",
-        "changes": [
-          {
-            "type": "Melhoria",
-            "text": "Use o ícone de câmara para escolher o dispositivo. Os detalhes técnicos aparecem apenas nas sessões na clínica."
           }
         ]
       }
