@@ -2,14 +2,15 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<meta name="avatar-studio-release" content="25"><meta name="avatar-studio-version" content="0.1.24 Alfa">
+<meta name="avatar-studio-release" content="26"><meta name="avatar-studio-version" content="0.1.25 Alfa">
 <title>AQL Avatar Studio — Creator</title>
-<link rel="stylesheet" href="../static/style.css"><link rel="stylesheet" href="../static/creator.css?v=studio-catalogue25">
+<link rel="stylesheet" href="../static/style.css"><link rel="stylesheet" href="../static/creator.css?v=studio-catalogue26">
 <script type="importmap">{"imports":{"three":"../static/vendor/three/three.module.js","three/addons/":"../static/vendor/three/jsm/"}}</script>
 </head>
 <body data-mode="creator">
 <header class="creator-header">
 <a class="brand studio-brand" href="#library" aria-label="Avatar Studio, voltar à galeria"><span><strong>Avatar Studio</strong><small>Creator</small></span></a>
+<div class="studio-release-banner" aria-label="Versão do Avatar Studio"><span id="studioHeaderVersion">Versão a identificar</span><button type="button" class="studio-release-check" id="studioHeaderCheck" aria-label="Verificar versão online">Verificar</button><span id="studioHeaderUpdateState" role="status" aria-live="polite"></span><button type="button" id="studioHeaderRefresh" hidden>Atualizar</button></div>
 <details id="studioProfile" class="studio-profile" hidden>
 <summary id="studioProfileToggle" aria-label="Menu de perfil"><span id="studioInitials" aria-hidden="true">A</span><span class="studio-update-dot profile-update-dot" data-update-dot aria-hidden="true" hidden></span></summary>
 <div class="studio-profile-panel"><p id="studioProfileEmail" class="studio-profile-email"></p><button id="studioSettingsOpen" type="button">Definições<span class="studio-update-dot" data-update-dot aria-hidden="true" hidden></span></button><button id="studioAccountOpen" type="button">Conta</button><button id="studioSignOut" type="button" class="studio-sign-out" hidden>Sair</button></div>
@@ -23,7 +24,7 @@
 <select id="studioGalleryTheme"><option value="dark">Escuro</option><option value="light">Claro</option></select>
 </div>
 <section class="studio-release" aria-labelledby="studioReleaseTitle">
-<div class="studio-release-heading"><h3 id="studioReleaseTitle">Atualizações</h3><span class="studio-version-pill">Instalada <strong id="studioCurrentVersion">0.1.24 Alfa</strong></span></div>
+<div class="studio-release-heading"><h3 id="studioReleaseTitle">Atualizações</h3><span class="studio-version-pill">Instalada <strong id="studioCurrentVersion">0.1.25 Alfa</strong></span></div>
 <p id="studioUpdateState" role="status"></p>
 <section id="studioReleaseNotes" class="studio-release-notes" aria-labelledby="studioReleaseHeading" hidden><h4 id="studioReleaseHeading"></h4><ul id="studioReleaseItems"></ul></section>
 <div class="studio-release-actions"><button class="secondary" id="studioCheckUpdate" type="button">Procurar atualizações</button><button class="bare" id="studioShowNews" type="button" aria-expanded="false" aria-controls="studioReleaseNotes">Notas desta versão</button></div>
@@ -135,8 +136,8 @@
 <p id="studioEditSceneStatus" role="status" aria-live="polite"></p>
 <div class="editor-save-actions"><button id="studioEditSceneClose" type="button" class="secondary">Fechar</button><button id="studioEditSceneReplace" type="button" class="secondary" disabled>Substituir versão</button><button id="studioEditSceneSave" type="button" class="primary" disabled>Criar nova versão</button></div>
 </dialog>
-</main><script src="../static/gallery-shell.js?v=studio-align1" defer></script><script type="module" src="../static/studio-session.js?v=studio-catalogue25"></script><script type="module" src="../static/app.js?v=studio-move-queue1"></script>
-<script src="../static/studio-updates.js?v=studio-settings1" defer></script>
+</main><script src="../static/gallery-shell.js?v=studio-align1" defer></script><script type="module" src="../static/studio-session.js?v=studio-catalogue26"></script><script type="module" src="../static/app.js?v=studio-move-queue1"></script>
+<script src="../static/studio-updates.js?v=studio-release26" defer></script>
 <script src="../static/editor-layout.js?v=editor-layout1" defer></script>
 <script type="module" src="../static/camera-recorder.mjs?v=studio-record1"></script>
 <script src="../static/creator-wizard.js?v=studio-fit1" defer></script>
