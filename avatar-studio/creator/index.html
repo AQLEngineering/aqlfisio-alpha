@@ -2,9 +2,9 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<meta name="avatar-studio-release" content="22"><meta name="avatar-studio-version" content="0.1.21 Alfa">
+<meta name="avatar-studio-release" content="23"><meta name="avatar-studio-version" content="0.1.22 Alfa">
 <title>AQL Avatar Studio — Creator</title>
-<link rel="stylesheet" href="../static/style.css"><link rel="stylesheet" href="../static/creator.css?v=studio-versions1">
+<link rel="stylesheet" href="../static/style.css"><link rel="stylesheet" href="../static/creator.css?v=studio-catalogue23">
 <script type="importmap">{"imports":{"three":"../static/vendor/three/three.module.js","three/addons/":"../static/vendor/three/jsm/"}}</script>
 </head>
 <body data-mode="creator">
@@ -39,7 +39,7 @@
 <div id="studioSharedGallery" class="library-list" aria-label="Exercícios guardados"></div>
 <div id="libraryList" class="library-list" hidden></div><p id="libraryEmpty" hidden></p>
 <a href="#new" id="studioNewExercise" class="studio-add-card"><span class="studio-plus" aria-hidden="true">+</span><span>Novo exercício</span></a>
-</div></section><div id="editorView" hidden>
+</div><section id="studioMoveQueue" class="studio-move-queue" aria-label="Prioridades AQL Move" hidden></section></section><div id="editorView" hidden>
 <section class="intro editor-intro" id="new">
 <a class="editor-back" href="#library" aria-label="Voltar à galeria" title="Voltar à galeria">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -50,6 +50,7 @@
 <label class="sr-only" for="file">Vídeo de exercício</label><input id="file" type="file" accept="video/*,.mov,.mp4" hidden>
 <button id="demo" type="button" hidden disabled>Experimentar exemplo</button>
 <section id="studioUploadStage" class="studio-upload-stage" aria-label="Importar vídeo">
+<aside id="studioMoveReference" class="studio-move-reference" hidden></aside>
 <button id="studioDropVideo" class="studio-drop-video" type="button" aria-describedby="studioDropGuide">
 <svg width="37" height="37" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
 <strong>Arrasta ou importa o teu vídeo</strong><span id="studioDropGuide">Corpo inteiro visível · Boa iluminação<br>MP4 ou MOV · Escolhe o excerto no passo seguinte</span>
@@ -134,7 +135,7 @@
 <p id="studioEditSceneStatus" role="status" aria-live="polite"></p>
 <div class="editor-save-actions"><button id="studioEditSceneClose" type="button" class="secondary">Fechar</button><button id="studioEditSceneReplace" type="button" class="secondary" disabled>Substituir versão</button><button id="studioEditSceneSave" type="button" class="primary" disabled>Criar nova versão</button></div>
 </dialog>
-</main><script src="../static/gallery-shell.js?v=studio-align1" defer></script><script type="module" src="../static/studio-session.js?v=studio-versions1"></script><script type="module" src="../static/app.js?v=studio-props1"></script>
+</main><script src="../static/gallery-shell.js?v=studio-align1" defer></script><script type="module" src="../static/studio-session.js?v=studio-catalogue23"></script><script type="module" src="../static/app.js?v=studio-props1"></script>
 <script src="../static/studio-updates.js?v=studio-settings1" defer></script>
 <script src="../static/editor-layout.js?v=editor-layout1" defer></script>
 <script type="module" src="../static/camera-recorder.mjs?v=studio-record1"></script>
