@@ -1,1 +1,1 @@
-{"build":26,"version":"0.1.25 Alfa","notes":["Teste interno de visão computacional para os 11 perfis existentes, com câmara local apenas a pedido.","Sem gravação, registo clínico ou ativação para utentes."]}
+{"build":27,"version":"0.1.26 Alfa","notes":["Voz sincronizada com as fases do teste interno de visão computacional, nos perfis existentes. Escolha de idioma, mudo e volume.","Sem gravação, sem geração de áudio e sem ativação clínica."]}
