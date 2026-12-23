@@ -414,3 +414,5 @@ body[data-gallery-theme=light] #editorView #viewport{background:#dfe7f3}
 .studio-move-review-field:has(input[type=checkbox]){flex-direction:row;align-items:flex-start}
 
 @media(min-width:681px){.studio-move-card:has(.studio-move-review[open]){grid-column:span 2}.studio-move-card:only-child{grid-column:1/-1;max-width:640px}.studio-move-card:has(.studio-move-review[open]) img{max-width:340px}.studio-move-card:has(.studio-move-review[open]) .studio-move-review-field select{max-width:100%}}
+
+.catalogue-only #editorView,.catalogue-only .studio-gallery-grid{display:none!important}.catalogue-only #library{display:block!important}
