@@ -416,3 +416,21 @@ body[data-gallery-theme=light] #editorView #viewport{background:#dfe7f3}
 @media(min-width:681px){.studio-move-card:has(.studio-move-review[open]){grid-column:span 2}.studio-move-card:only-child{grid-column:1/-1;max-width:640px}.studio-move-card:has(.studio-move-review[open]) img{max-width:340px}.studio-move-card:has(.studio-move-review[open]) .studio-move-review-field select{max-width:100%}}
 
 .catalogue-only #editorView,.catalogue-only .studio-gallery-grid{display:none!important}.catalogue-only #library{display:block!important}
+
+/* Internal exercise detail: no patient data or activation actions. */
+.studio-catalogue-detail[hidden],.studio-move-grid[hidden],.studio-move-controls[hidden]{display:none!important}
+.studio-catalogue-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0}
+.studio-catalogue-detail>header,.studio-catalogue-detail .studio-catalogue-panel:first-of-type,.studio-catalogue-detail .studio-catalogue-panel:last-of-type{grid-column:1/-1}
+.studio-catalogue-detail h2,.studio-catalogue-panel h3{margin:8px 0}
+.studio-catalogue-panel{border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 16%,transparent);border-radius:16px;padding:18px;min-width:0}
+.studio-catalogue-panel figure{background:#fff;margin:12px 0;border-radius:12px;overflow:hidden;padding:8px}
+.studio-catalogue-panel figure img{display:block;width:100%;max-height:300px;object-fit:contain}
+.studio-catalogue-panel figcaption{color:#334155;text-align:center;padding:8px;font-size:.875rem}
+.studio-catalogue-language{border-top:1px solid color-mix(in srgb,currentColor 15%,transparent);padding:10px 0}
+.studio-catalogue-clip{display:grid;grid-template-columns:auto auto 1fr;gap:8px;align-items:center;margin:10px 0}
+.studio-catalogue-clip>strong,.studio-catalogue-clip>p,.studio-catalogue-clip>audio{grid-column:1/-1}
+.studio-catalogue-clip>audio{width:100%;max-width:480px}
+.studio-move-card{cursor:pointer}
+.studio-move-card button,.studio-catalogue-detail button{border:1px solid #7188b9;border-radius:10px;padding:9px 14px;cursor:pointer;background:transparent;color:inherit}
+.studio-move-card button:focus-visible,.studio-catalogue-detail button:focus-visible{outline:2px solid #4f80e2;outline-offset:3px}
+@media(max-width:680px){.studio-catalogue-detail{grid-template-columns:1fr}.studio-catalogue-clip{grid-template-columns:1fr 1fr}}
