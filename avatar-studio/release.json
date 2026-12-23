@@ -1,1 +1,1 @@
-{"build":27,"version":"0.1.26 Alfa","notes":["Voz sincronizada com as fases do teste interno de visão computacional, nos perfis existentes. Escolha de idioma, mudo e volume.","Sem gravação, sem geração de áudio e sem ativação clínica."]}
+{"build":28,"version":"0.1.27 Alfa","notes":["Voz guiada com frases completas, cadência menos repetitiva e prioridade à contagem.","Avisos só após perda sustentada; motor e critérios de contagem mantidos."]}
