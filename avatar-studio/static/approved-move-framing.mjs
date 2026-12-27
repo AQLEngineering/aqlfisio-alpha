@@ -1,5 +1,8 @@
 // Same geometry-aware and SHA-specific framing rules validated in the local AQL review.
+const colorFrameAliases=Object.freeze({"v1-move-ankle-band-dorsi:3e82798015a1db393113d829a9f130fcbf3b20750ca87ae14e648ac6b2f9e76b":"3b01a7360a22332258611620215c7278719753c0db732e43c1434f032110cb8e","v1-move-ankle-band-plantar:6d8815e6dd38f84228e2d541314791c25db124eeeee43d09c27efcf434fe3165":"b3a6bbf32148c0d44c4ea48981bda5e3ff1ec75d522135e9bb3da3827341d7f9","v1-move-elbow-curl-band:03051300710741bf477f3a9d9a41ff22fd78168a907d07b9d1a8379098b3dbf5":"e9f169f5232f173162daa036626668e53052b4c523c8b363e79a182733b9a2e8","v1-move-elbow-triceps-band:30a16b4bb103f929693459c0b1e396be9e1a1f558a17535a53b461971fd7a7d0":"8847077d50b45e2bc8ec652b2d753ac5c73f19879575cbc7c9906a81cae93e05","v1-move-hip-abduction-band:708082011db23624cfcb5c44a25f3234a1dcd58a6a0390915e7561948ea06cc4":"074c8e7a5339dc141ac2083eff550f9c9f37f920de2e14ffa9854f06cc3645a5","v1-move-shoulder-row-band:9c475301b60a5bfd1358b768c52f61db27e358f479af59d1bf71908656ffd0be":"35ebef6152a6bcc8558790f1471d28eedab333a7796acc9359d186a56c57da14"});
 export function frameApprovedMove(T,camera,model,asset,width,height){
+ const approvedParent=colorFrameAliases[asset?.exerciseId+':'+asset?.sha256];
+ if(approvedParent)asset={...asset,sha256:approvedParent};
  camera.aspect=width/height;
  const box=new T.Box3().setFromObject(model),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),distance=Math.max(size.x,size.y,size.z)*2.1;
  camera.position.set(center.x+distance*.45,center.y+distance*.13,center.z+distance);camera.lookAt(center);
