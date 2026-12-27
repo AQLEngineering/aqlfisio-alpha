@@ -484,3 +484,11 @@ body[data-gallery-theme=light] #editorView #viewport{background:#dfe7f3}
 .studio-move-handsfree-countdown{font-size:clamp(2.5rem,7vw,4rem)!important;line-height:1.05}
 .studio-move-handsfree [hidden]{display:none!important}
 .studio-move-handsfree [role=status]{font-size:.86rem;line-height:1.4}
+
+.approved-move-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.approved-move-grid .exercise-card>img{display:block;width:100%;height:160px;object-fit:contain;background:#f3eee6;border-radius:12px}
+.approved-move-dialog{width:min(1100px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #cbd5e1;border-radius:16px;padding:18px;background:white;color:#14243c}
+.approved-move-dialog::backdrop{background:rgba(15,23,42,.5)}
+.approved-move-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.approved-move-compare>img,.approved-move-player{width:100%;height:320px;object-fit:contain;border-radius:12px;background:#f3eee6;overflow:hidden}
+@media(max-width:700px){.approved-move-compare{grid-template-columns:minmax(0,1fr)}.approved-move-compare>img,.approved-move-player{height:260px}}
