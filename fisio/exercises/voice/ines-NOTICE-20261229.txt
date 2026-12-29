@@ -1,0 +1,6 @@
+AQL Move · voice attribution / atribuição de voz
+
+PT-PT: tiny-voca PT-PT/F07, José Rui e Muhammed Nazeem, Apache-2.0. https://huggingface.co/joserui/tiny-voca-pt-pt
+ES-ES: Piper Sharvard medium, com base em Sharvard_IJA, Vincent Aubanel, María Luisa García Lecumberri e Martin Cooke (2014), CC BY 3.0, https://doi.org/10.7488/ds/75; Hi-Fi Multi-Speaker English TTS Dataset, Bakhturina, Lavrukhin, Ginsburg e Zhang (2021), CC BY 4.0, https://www.openslr.org/109/.
+https://creativecommons.org/licenses/by/3.0/ · https://creativecommons.org/licenses/by/4.0/
+Áudios sintéticos gerados de guiões AQL; não são gravações dos locutores originais. / Synthetic audio rendered from AQL scripts; not original speaker recordings.
